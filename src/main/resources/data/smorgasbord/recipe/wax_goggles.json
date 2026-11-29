@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "GHG",
+    "L L"
+  ],
+  "key": {
+    "#": "minecraft:gold_ingot",
+    "G": "minecraft:glass_pane",
+    "H": "minecraft:honeycomb",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "smorgasbord:wax_goggles"
+  }
+}
