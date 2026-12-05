@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "O": "smorgasbord:onyx_crystal",
+    "U": "minecraft:water_bucket"
+  },
+  "pattern": [
+    "UO",
+    "OU"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:shimmering_bucket"
+  }
+}

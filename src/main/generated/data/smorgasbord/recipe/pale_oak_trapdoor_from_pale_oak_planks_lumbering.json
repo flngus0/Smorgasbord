@@ -1,0 +1,8 @@
+{
+  "type": "smorgasbord:lumbermill",
+  "ingredient": "minecraft:pale_oak_planks",
+  "result": {
+    "count": 8,
+    "id": "minecraft:pale_oak_trapdoor"
+  }
+}

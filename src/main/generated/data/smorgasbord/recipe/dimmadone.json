@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "hats",
+  "key": {
+    "#": "smorgasbord:bowser_top_hat",
+    "O": "minecraft:white_wool"
+  },
+  "pattern": [
+    "O",
+    "O",
+    "#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:dimmadone"
+  }
+}

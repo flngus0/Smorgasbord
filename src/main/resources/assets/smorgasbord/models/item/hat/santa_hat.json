@@ -1,0 +1,85 @@
+{
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "smorgasbord:item/hat/santa_hat",
+		"particle": "smorgasbord:item/hat/santa_hat"
+	},
+	"elements": [
+		{
+			"name": "fluff",
+			"from": [4, 0, 4],
+			"to": [12, 3, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 2, 4]},
+			"faces": {
+				"north": {"uv": [4, 4, 8, 5.5], "texture": "#0"},
+				"east": {"uv": [0, 4, 4, 5.5], "texture": "#0"},
+				"south": {"uv": [12, 4, 16, 5.5], "texture": "#0"},
+				"west": {"uv": [8, 4, 12, 5.5], "texture": "#0"},
+				"up": {"uv": [8, 4, 4, 0], "texture": "#0"},
+				"down": {"uv": [12, 0, 8, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "hat1",
+			"from": [4.5, 2, 4.6],
+			"to": [11.5, 5, 11.6],
+			"rotation": {"angle": 15, "axis": "x", "origin": [8, 3.5, 8.1]},
+			"faces": {
+				"north": {"uv": [3.5, 9, 7, 10.5], "texture": "#0"},
+				"east": {"uv": [0, 9, 3.5, 10.5], "texture": "#0"},
+				"south": {"uv": [10.5, 9, 14, 10.5], "texture": "#0"},
+				"west": {"uv": [7, 9, 10.5, 10.5], "texture": "#0"},
+				"up": {"uv": [7, 9, 3.5, 5.5], "texture": "#0"},
+				"down": {"uv": [10.5, 5.5, 7, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "hat2",
+			"from": [5.5, 3.5, 6.1],
+			"to": [10.5, 6.5, 11.1],
+			"rotation": {"angle": 27.5, "axis": "x", "origin": [9, 5, 9.6]},
+			"faces": {
+				"north": {"uv": [2.5, 13, 5, 14.5], "texture": "#0"},
+				"east": {"uv": [0, 13, 2.5, 14.5], "texture": "#0"},
+				"south": {"uv": [7.5, 13, 10, 14.5], "texture": "#0"},
+				"west": {"uv": [5, 13, 7.5, 14.5], "texture": "#0"},
+				"up": {"uv": [5, 13, 2.5, 10.5], "texture": "#0"},
+				"down": {"uv": [7.5, 10.5, 5, 13], "texture": "#0"}
+			}
+		},
+		{
+			"name": "droop",
+			"from": [8, 6, 8],
+			"to": [8, 9, 16],
+			"rotation": {"angle": 10, "axis": "x", "origin": [8, 6, 9]},
+			"faces": {
+				"north": {"uv": [0, 0, 0, 1.5], "texture": "#0"},
+				"east": {"uv": [10, 10.5, 14, 12], "texture": "#0"},
+				"south": {"uv": [0, 0, 0, 1.5], "texture": "#0"},
+				"west": {"uv": [10, 12, 14, 13.5], "texture": "#0"},
+				"up": {"uv": [0, 0, 0, 4], "texture": "#0"},
+				"down": {"uv": [0, 0, 0, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "pompom",
+			"from": [7, 4, 13.5],
+			"to": [9, 6, 15.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 4, 13.5]},
+			"faces": {
+				"north": {"uv": [10, 13.5, 11, 14.5], "texture": "#0"},
+				"east": {"uv": [11, 13.5, 12, 14.5], "texture": "#0"},
+				"south": {"uv": [12, 13.5, 13, 14.5], "texture": "#0"},
+				"west": {"uv": [13, 13.5, 14, 14.5], "texture": "#0"},
+				"up": {"uv": [14, 5.5, 15, 6.5], "texture": "#0"},
+				"down": {"uv": [14, 6.5, 15, 7.5], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"head": {
+			"translation": [0, 17, 0],
+			"scale": [2, 1.9, 1.9]
+		}
+	}
+}

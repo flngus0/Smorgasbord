@@ -1,0 +1,28 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "smorgasbord:item/crazy_cap"
+        },
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf",
+          "firstperson_righthand",
+          "firstperson_lefthand",
+          "thirdperson_righthand",
+          "thirdperson_lefthand"
+        ]
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "smorgasbord:item/hat/crazy_cap"
+    },
+    "property": "minecraft:display_context"
+  }
+}

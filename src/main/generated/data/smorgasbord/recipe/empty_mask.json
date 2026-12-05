@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "masks",
+  "key": {
+    "#": "smorgasbord:moth_fluff",
+    "~": "minecraft:string"
+  },
+  "pattern": [
+    "~#~"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:empty_mask"
+  }
+}

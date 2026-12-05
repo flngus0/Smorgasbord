@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "hats",
+  "key": {
+    "#": "smorgasbord:moth_fluff",
+    "O": "minecraft:pink_wool"
+  },
+  "pattern": [
+    "# #",
+    "O O"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:cat_ears"
+  }
+}

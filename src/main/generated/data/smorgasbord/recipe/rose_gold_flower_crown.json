@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "flower_crowns",
+  "key": {
+    "#": "minecraft:red_tulip",
+    "I": "minecraft:white_tulip"
+  },
+  "pattern": [
+    "I#I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:rose_gold_flower_crown"
+  }
+}

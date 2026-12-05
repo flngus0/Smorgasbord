@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "#smorgasbord:masks",
     "smorgasbord:wax_goggles"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "smorgasbord:block/hat_stand",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "smorgasbord:block/hat_stand"
+    },
+    "facing=south": {
+      "model": "smorgasbord:block/hat_stand",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "smorgasbord:block/hat_stand",
+      "y": 270
+    }
+  }
+}

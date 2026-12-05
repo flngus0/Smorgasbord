@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "smorgasbord:item/cat_ears",
+    "layer1": "smorgasbord:item/cat_ears_overlay"
+  }
+}

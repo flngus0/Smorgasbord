@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "flower_crowns",
+  "key": {
+    "#": "minecraft:fern",
+    "I": "minecraft:wildflowers"
+  },
+  "pattern": [
+    "I#I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:lucky_flower_crown"
+  }
+}

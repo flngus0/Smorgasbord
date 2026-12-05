@@ -1,0 +1,8 @@
+{
+  "type": "smorgasbord:lumbermill",
+  "ingredient": "minecraft:cherry_planks",
+  "result": {
+    "count": 4,
+    "id": "minecraft:cherry_stairs"
+  }
+}

@@ -1,0 +1,84 @@
+{
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "smorgasbord:item/hat/hat_crazy",
+		"1": "smorgasbord:item/hat/cap_crazy",
+		"particle": "smorgasbord:item/hat/cap_crazy"
+	},
+	"elements": [
+		{
+			"from": [4.5, 11.125, 5.5],
+			"to": [12.5, 17.125, 13.5],
+			"rotation": {"x": 3.82659, "y": 22.56387, "z": -2.06985, "origin": [8.5, 13.625, 9.5]},
+			"faces": {
+				"north": {"uv": [7, 0, 11, 3], "texture": "#0"},
+				"east": {"uv": [7, 3, 11, 6], "texture": "#0"},
+				"south": {"uv": [11, 3, 15, 6], "texture": "#0"},
+				"west": {"uv": [11, 0, 15, 3], "texture": "#0"},
+				"up": {"uv": [7, 6, 11, 10], "texture": "#0"},
+				"down": {"uv": [11, 6, 15, 10], "texture": "#0"}
+			}
+		},
+		{
+			"from": [1.5, 11.125, 2.5],
+			"to": [15.5, 11.125, 16.5],
+			"rotation": {"x": 3.82659, "y": 22.56387, "z": -2.06985, "origin": [8.5, 13.625, 9.5]},
+			"faces": {
+				"north": {"uv": [0, 0, 7, 0], "texture": "#0"},
+				"east": {"uv": [0, 0, 7, 0], "texture": "#0"},
+				"south": {"uv": [0, 0, 7, 0], "texture": "#0"},
+				"west": {"uv": [0, 0, 7, 0], "texture": "#0"},
+				"up": {"uv": [0, 0, 7, 7], "texture": "#0"},
+				"down": {"uv": [0, 7, 7, 14], "texture": "#0"}
+			}
+		},
+		{
+			"from": [4, 7, 4],
+			"to": [12, 11, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 9.5, 8]},
+			"faces": {
+				"north": {"uv": [4, 6.5, 8, 8.5], "texture": "#1"},
+				"east": {"uv": [0, 8.5, 4, 10.5], "texture": "#1"},
+				"south": {"uv": [8, 0.5, 12, 2.5], "texture": "#1"},
+				"west": {"uv": [8, 3.5, 12, 5.5], "texture": "#1"},
+				"up": {"uv": [0, 0, 4, 4], "texture": "#1"},
+				"down": {"uv": [0, 4, 4, 8], "texture": "#1"}
+			}
+		},
+		{
+			"from": [4, 7, -2],
+			"to": [12, 7, 4],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 9.5, 5]},
+			"faces": {
+				"north": {"uv": [0, 0, 4, 0], "texture": "#1"},
+				"east": {"uv": [0, 0, 4, 0], "texture": "#1"},
+				"south": {"uv": [0, 0, 4, 0], "texture": "#1"},
+				"west": {"uv": [0, 0, 4, 0], "texture": "#1"},
+				"up": {"uv": [4, 0, 8, 3], "texture": "#1"},
+				"down": {"uv": [4, 3, 8, 6], "texture": "#1"}
+			}
+		}
+	],
+	"display": {
+		"head": {
+			"translation": [0, 3.5, 0],
+			"scale": [1.9, 1.9, 1.9]
+		}
+	},
+	"groups": [
+		{
+			"name": "group",
+			"origin": [7, 0, 7],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1]
+		},
+		{
+			"name": "group",
+			"origin": [7, 0, 7],
+			"scope": 0,
+			"color": 0,
+			"children": [2, 3]
+		}
+	]
+}

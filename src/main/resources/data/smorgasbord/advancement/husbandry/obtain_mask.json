@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "get_mask": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#smorgasbord:masks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.smorgasbord.obtain_mask.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "smorgasbord:shy_mask"
+    },
+    "title": {
+      "translate": "advancements.smorgasbord.obtain_mask.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_mask"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

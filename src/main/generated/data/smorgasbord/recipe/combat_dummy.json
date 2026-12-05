@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "#minecraft:planks",
+    "/": "minecraft:stick",
+    "O": "minecraft:iron_ingot",
+    "_": "#minecraft:wooden_slabs"
+  },
+  "pattern": [
+    " # ",
+    "/O/",
+    " _ "
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:combat_dummy"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "#minecraft:planks",
+    "I": "minecraft:iron_ingot",
+    "O": "#minecraft:logs"
+  },
+  "pattern": [
+    " I ",
+    "O#O"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:lumbermill"
+  }
+}

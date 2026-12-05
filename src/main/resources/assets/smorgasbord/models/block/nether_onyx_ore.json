@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "smorgasbord:block/nether_onyx_ore"
+  }
+}

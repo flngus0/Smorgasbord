@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "flower_crowns",
+  "key": {
+    "#": "minecraft:azalea",
+    "I": "minecraft:fern"
+  },
+  "pattern": [
+    "I#I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:green_flower_crown"
+  }
+}

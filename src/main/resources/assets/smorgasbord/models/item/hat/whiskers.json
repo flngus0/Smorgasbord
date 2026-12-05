@@ -1,0 +1,21 @@
+{
+	"textures": {
+		"0": "smorgasbord:item/hat/whiskers"
+	},
+	"elements": [
+		{
+			"from": [2, 2, 4],
+			"to": [14, 14, 4],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 7, 4]},
+			"faces": {
+				"north": {"uv": [2, 2, 14, 14], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"head": {
+			"translation": [0, 1, 0],
+			"scale": [1.85, 1.85, 1.85]
+		}
+	}
+}

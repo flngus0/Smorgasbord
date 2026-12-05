@@ -3,6 +3,10 @@ plugins {
 	id 'maven-publish'
 }
 
+loom {
+    accessWidenerPath = file("src/main/resources/smorgasbord.accesswidener")
+}
+
 repositories {
     maven {
         name = "Ladysnake Mods"
@@ -60,6 +64,7 @@ dependencies {
     modCompileOnly("org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}") {
         exclude("group": "*")
     }
+    modLocalRuntime("eu.pb4.fork:trinkets:${project.trinkets_version}")
 
     // StrawberryLib
     modImplementation "moriyashiine:strawberrylib:${project.slib_version}"

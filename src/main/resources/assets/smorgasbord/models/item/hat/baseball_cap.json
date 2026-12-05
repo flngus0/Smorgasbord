@@ -1,0 +1,58 @@
+{
+	"texture_size": [32, 32],
+	"textures": {
+		"1": "smorgasbord:item/hat/baseball_cap",
+		"particle": "smorgasbord:item/hat/baseball_cap"
+	},
+	"elements": [
+		{
+			"from": [4, 7, 4],
+			"to": [12, 11, 4],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 9.5, 8]},
+			"faces": {
+				"north": {"uv": [8, 6.5, 12, 8.5], "texture": "#1"}
+			}
+		},
+		{
+			"from": [4, 7, 4],
+			"to": [12, 11, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 9.5, 8]},
+			"faces": {
+				"north": {"uv": [4, 6.5, 8, 8.5], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [0, 8.5, 4, 10.5], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [8, 0.5, 12, 2.5], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [8, 3.5, 12, 5.5], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [0, 0, 4, 4], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [0, 4, 4, 8], "texture": "#1", "tintindex": 0}
+			}
+		},
+		{
+			"from": [4, 7, -2],
+			"to": [12, 7, 4],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 9.5, 5]},
+			"faces": {
+				"north": {"uv": [0, 0, 4, 0], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [0, 0, 4, 0], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [0, 0, 4, 0], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [0, 0, 4, 0], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [4, 0, 8, 3], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [4, 3, 8, 6], "texture": "#1", "tintindex": 0}
+			}
+		}
+	],
+	"display": {
+		"head": {
+			"translation": [0, 3.5, 0],
+			"scale": [1.9, 1.9, 1.9]
+		}
+	},
+	"groups": [
+		{
+			"name": "group",
+			"origin": [7, 0, 7],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2]
+		}
+	]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "smorgasbord:block/lumbermill",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "smorgasbord:block/lumbermill"
+    },
+    "facing=south": {
+      "model": "smorgasbord:block/lumbermill",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "smorgasbord:block/lumbermill",
+      "y": 270
+    }
+  }
+}

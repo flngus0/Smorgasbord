@@ -1,0 +1,8 @@
+{
+  "type": "smorgasbord:lumbermill",
+  "ingredient": "minecraft:jungle_planks",
+  "result": {
+    "count": 8,
+    "id": "minecraft:jungle_trapdoor"
+  }
+}

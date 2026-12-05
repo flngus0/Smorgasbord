@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:gold_ingot",
+    "*": "minecraft:gold_nugget",
+    "O": "smorgasbord:onyx_crystal"
+  },
+  "pattern": [
+    " * ",
+    "#O#",
+    " # "
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:golden_flask"
+  }
+}

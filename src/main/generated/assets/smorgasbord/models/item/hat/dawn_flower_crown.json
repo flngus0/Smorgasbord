@@ -1,0 +1,6 @@
+{
+  "parent": "smorgasbord:item/hat/template_flower_crown",
+  "textures": {
+    "0": "smorgasbord:item/hat/dawn_flower_crown"
+  }
+}

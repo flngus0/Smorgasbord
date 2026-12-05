@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "smorgasbord:item/fall_flower_crown"
+  }
+}

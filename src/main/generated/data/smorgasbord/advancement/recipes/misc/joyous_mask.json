@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_empty_mask": {
+      "conditions": {
+        "items": [
+          {
+            "items": "smorgasbord:empty_mask"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "smorgasbord:joyous_mask"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_empty_mask"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "smorgasbord:joyous_mask"
+    ]
+  }
+}

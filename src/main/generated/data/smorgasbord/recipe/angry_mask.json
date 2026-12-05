@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "masks",
+  "ingredients": [
+    "smorgasbord:empty_mask",
+    "minecraft:blaze_powder",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:angry_mask"
+  }
+}

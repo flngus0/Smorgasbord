@@ -1,9 +1,11 @@
 {
   "entities": [
     "player",
-    "mannequin"
+    "mannequin",
+    "smorgasbord:combat_dummy"
   ],
   "slots": [
+    "head/hat",
     "head/face"
   ]
 }

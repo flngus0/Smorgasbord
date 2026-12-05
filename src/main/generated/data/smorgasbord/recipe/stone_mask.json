@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "masks",
+  "ingredients": [
+    "smorgasbord:empty_mask",
+    "#minecraft:stone_tool_materials"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:stone_mask"
+  }
+}

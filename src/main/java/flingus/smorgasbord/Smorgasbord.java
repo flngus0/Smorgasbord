@@ -1,22 +1,23 @@
 package flingus.smorgasbord;
 
 import eu.midnightdust.lib.config.MidnightConfig;
-import flingus.smorgasbord.index.ModDataComponentTypes;
-import flingus.smorgasbord.index.ModItems;
-import flingus.smorgasbord.index.ModProperties;
-import flingus.smorgasbord.index.ModTags;
+import flingus.smorgasbord.index.*;
 import flingus.smorgasbord.item.WaxPasteItem;
+import flingus.smorgasbord.util.AstralProjectionUtil;
 import flingus.smorgasbord.util.WaxUtil;
 import moriyashiine.strawberrylib.api.SLib;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -51,14 +52,30 @@ public class Smorgasbord implements ModInitializer {
         SLib.init(MOD_ID);
         MidnightConfig.init(MOD_ID, SmorgasbordConfig.class);
 
+        ModBlocks.init();
+        ModBlockEntities.init();
         ModItems.init();
+        ModEntities.init();
+        ModMenuTypes.init();
         ModDataComponentTypes.init();
+        ModParticleTypes.init();
+        ModRecipeTypes.init();
+
+        RecipeSynchronization.synchronizeRecipeSerializer(ModRecipeTypes.LUMBERING);
 
         initEvents();
+        AstralProjectionUtil.initEvents();
+
         LOGGER.info("Smorgasboard");
     }
 
     private void initEvents() {
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((livingEntity, damageSource, v, v1, b) -> {
+            if(livingEntity instanceof ServerPlayer player) {
+                player.getCooldowns().addCooldown(ModItems.RECALL_POTION.getDefaultInstance(), 1200);
+            }
+        });
+
         AttackBlockCallback.EVENT.register((player, level, hand, blockPos, direction) -> {
             if (!player.isCreative() && WaxUtil.isWaxed(level, blockPos) && level.getBlockState(blockPos).is(ModTags.ATTACK_INTERACTABLE)) {
                 return InteractionResult.FAIL;

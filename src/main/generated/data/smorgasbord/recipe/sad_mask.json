@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "masks",
+  "ingredients": [
+    "smorgasbord:empty_mask",
+    "minecraft:ghast_tear",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:sad_mask"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/stonecutter",
+  "textures": {
+    "bottom": "smorgasbord:block/lumbermill_bottom",
+    "particle": "smorgasbord:block/lumbermill_top",
+    "saw": "minecraft:block/stonecutter_saw",
+    "side": "smorgasbord:block/lumbermill_side",
+    "top": "smorgasbord:block/lumbermill_top"
+  }
+}

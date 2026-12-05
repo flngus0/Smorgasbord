@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "masks",
+  "ingredients": [
+    "smorgasbord:empty_mask",
+    "minecraft:black_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:shy_mask"
+  }
+}

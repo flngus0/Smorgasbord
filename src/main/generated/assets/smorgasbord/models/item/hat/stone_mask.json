@@ -1,0 +1,6 @@
+{
+  "parent": "smorgasbord:item/hat/template_mask",
+  "textures": {
+    "0": "smorgasbord:item/hat/stone_mask"
+  }
+}

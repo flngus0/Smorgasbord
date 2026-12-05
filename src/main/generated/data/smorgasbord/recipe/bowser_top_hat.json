@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "hats",
+  "key": {
+    "#": "smorgasbord:moth_fluff",
+    "*": "minecraft:iron_nugget",
+    "O": "minecraft:white_wool"
+  },
+  "pattern": [
+    " O ",
+    "*#*",
+    "OOO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:bowser_top_hat"
+  }
+}

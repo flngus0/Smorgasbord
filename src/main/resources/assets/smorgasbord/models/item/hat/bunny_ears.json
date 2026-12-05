@@ -1,0 +1,159 @@
+{
+	"textures": {
+		"1": "smorgasbord:item/hat/bunny_ears"
+	},
+	"elements": [
+		{
+			"name": "EarInner",
+			"from": [9.6, 9, 6.7],
+			"to": [10.6, 12, 7.7],
+			"rotation": {"x": 17.61298, "y": -9.65594, "z": -15.22074, "origin": [9.85, 9.175, 7.2]},
+			"faces": {
+				"north": {"uv": [8, 1, 9, 4], "texture": "#1"}
+			}
+		},
+		{
+			"name": "EarBig",
+			"from": [8.6, 8, 6.7],
+			"to": [11.6, 12, 7.7],
+			"rotation": {"x": 17.61298, "y": -9.65594, "z": -15.22074, "origin": [9.85, 9.175, 7.2]},
+			"faces": {
+				"north": {"uv": [1, 1, 4, 5], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [0, 1, 1, 5], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [5, 1, 8, 5], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [4, 1, 5, 5], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [4, 1, 1, 0], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [7, 0, 4, 1], "texture": "#1", "tintindex": 0}
+			}
+		},
+		{
+			"name": "EarBigOuter",
+			"from": [8.45, 7.7, 6.55],
+			"to": [11.75, 12, 7.85],
+			"rotation": {"x": 17.61298, "y": -9.65594, "z": -15.22074, "origin": [9.85, 9.175, 7.2]},
+			"faces": {
+				"north": {"uv": [1, 8, 4, 12], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [0, 8, 1, 12], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [5, 8, 8, 12], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [4, 8, 5, 12], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [4, 8, 1, 7], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [7, 7, 4, 8], "texture": "#1", "tintindex": 0}
+			}
+		},
+		{
+			"name": "EarSmall",
+			"from": [8.6, 12, 6.7],
+			"to": [10.6, 13, 7.7],
+			"rotation": {"x": 17.61298, "y": -9.65594, "z": -15.22074, "origin": [9.85, 9.175, 7.2]},
+			"faces": {
+				"north": {"uv": [1, 6, 3, 7], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [0, 6, 1, 7], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [4, 6, 6, 7], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [3, 6, 4, 7], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [3, 6, 1, 5], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [5, 5, 3, 6], "texture": "#1", "tintindex": 0}
+			}
+		},
+		{
+			"name": "EarSmallOuter",
+			"from": [8.45, 11.7, 6.55],
+			"to": [10.75, 13, 7.85],
+			"rotation": {"x": 17.61298, "y": -9.65594, "z": -15.22074, "origin": [9.85, 9.175, 7.2]},
+			"faces": {
+				"north": {"uv": [1, 13, 3, 14], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [0, 13, 1, 14], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [4, 13, 6, 14], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [3, 13, 4, 14], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [3, 13, 1, 12], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [5, 12, 3, 13], "texture": "#1", "tintindex": 0}
+			}
+		},
+		{
+			"name": "EarInner",
+			"from": [5.4, 9, 6.7],
+			"to": [6.4, 12, 6.7],
+			"rotation": {"x": 17.01755, "y": 5.84062, "z": 14.55472, "origin": [6.15, 9.175, 7.2]},
+			"faces": {
+				"north": {"uv": [9, 1, 8, 4], "texture": "#1"}
+			}
+		},
+		{
+			"name": "EarBig",
+			"from": [4.4, 8, 6.7],
+			"to": [7.4, 12, 7.7],
+			"rotation": {"x": 17.01755, "y": 5.84062, "z": 14.55472, "origin": [6.15, 9.175, 7.2]},
+			"faces": {
+				"north": {"uv": [4, 1, 1, 5], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [5, 1, 4, 5], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [8, 1, 5, 5], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [1, 1, 0, 5], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [1, 1, 4, 0], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [4, 0, 7, 1], "texture": "#1", "tintindex": 0}
+			}
+		},
+		{
+			"name": "EarBigOuter",
+			"from": [4.25, 7.7, 6.55],
+			"to": [7.55, 12, 7.85],
+			"rotation": {"x": 17.01755, "y": 5.84062, "z": 14.55472, "origin": [6.15, 9.175, 7.2]},
+			"faces": {
+				"north": {"uv": [4, 8, 1, 12], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [5, 8, 4, 12], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [8, 8, 5, 12], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [1, 8, 0, 12], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [1, 8, 4, 7], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [4, 7, 7, 8], "texture": "#1", "tintindex": 0}
+			}
+		},
+		{
+			"name": "EarSmall",
+			"from": [5.4, 12, 6.7],
+			"to": [7.4, 13, 7.7],
+			"rotation": {"x": 17.01755, "y": 5.84062, "z": 14.55472, "origin": [6.15, 9.175, 7.2]},
+			"faces": {
+				"north": {"uv": [3, 6, 1, 7], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [4, 6, 3, 7], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [6, 6, 4, 7], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [1, 6, 0, 7], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [1, 6, 3, 5], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [3, 5, 5, 6], "texture": "#1", "tintindex": 0}
+			}
+		},
+		{
+			"name": "EarSmallOuter",
+			"from": [5.25, 11.7, 6.55],
+			"to": [7.55, 13, 7.85],
+			"rotation": {"x": 17.01755, "y": 5.84062, "z": 14.55472, "origin": [6.15, 9.175, 7.2]},
+			"faces": {
+				"north": {"uv": [3, 13, 1, 14], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [4, 13, 3, 14], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [6, 13, 4, 14], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [1, 13, 0, 14], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [1, 13, 3, 12], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [3, 12, 5, 13], "texture": "#1", "tintindex": 0}
+			}
+		}
+	],
+	"display": {
+		"head": {
+			"translation": [0, 5.25, -2.25],
+			"scale": [1.825, 1.825, 1.825]
+		}
+	},
+	"groups": [
+		{
+			"name": "RightEar",
+			"origin": [8.6, 32, 6.7],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3, 4]
+		},
+		{
+			"name": "LeftEar",
+			"origin": [7.4, 32, 6.7],
+			"scope": 0,
+			"color": 0,
+			"children": [5, 6, 7, 8, 9]
+		}
+	]
+}

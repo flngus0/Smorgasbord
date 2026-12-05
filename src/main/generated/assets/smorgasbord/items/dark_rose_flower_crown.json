@@ -1,0 +1,28 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "smorgasbord:item/dark_rose_flower_crown"
+        },
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf",
+          "firstperson_righthand",
+          "firstperson_lefthand",
+          "thirdperson_righthand",
+          "thirdperson_lefthand"
+        ]
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "smorgasbord:item/hat/dark_rose_flower_crown"
+    },
+    "property": "minecraft:display_context"
+  }
+}

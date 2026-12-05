@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_onyx_crystal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "smorgasbord:onyx_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "smorgasbord:shimmering_bucket"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_onyx_crystal"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "smorgasbord:shimmering_bucket"
+    ]
+  }
+}

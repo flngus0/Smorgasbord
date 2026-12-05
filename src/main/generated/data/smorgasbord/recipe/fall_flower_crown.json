@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "flower_crowns",
+  "key": {
+    "#": "minecraft:azure_bluet",
+    "I": "minecraft:white_tulip"
+  },
+  "pattern": [
+    "I#I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:fall_flower_crown"
+  }
+}

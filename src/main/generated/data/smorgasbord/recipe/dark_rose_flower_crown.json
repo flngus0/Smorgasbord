@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "flower_crowns",
+  "key": {
+    "#": "minecraft:wither_rose",
+    "I": "minecraft:closed_eyeblossom"
+  },
+  "pattern": [
+    "I#I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:dark_rose_flower_crown"
+  }
+}

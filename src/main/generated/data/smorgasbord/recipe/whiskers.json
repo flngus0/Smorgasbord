@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "hats",
+  "key": {
+    "#": "smorgasbord:moth_fluff",
+    "~": "minecraft:string"
+  },
+  "pattern": [
+    "~#~",
+    "~ ~"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:whiskers"
+  }
+}

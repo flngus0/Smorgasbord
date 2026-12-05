@@ -1,0 +1,40 @@
+{
+	"textures": {
+		"0": "smorgasbord:item/hat/moth_antennae",
+		"particle": "smorgasbord:item/hat/moth_antennae"
+	},
+	"elements": [
+		{
+			"from": [-1.35963, 0, 7.64775],
+			"to": [6.64037, 8, 7.64775],
+			"rotation": {"x": 3.24812, "y": 11.4834, "z": -4.28326, "origin": [6.6, 3.91199, 8.03393]},
+			"faces": {
+				"north": {"uv": [8, 0, 16, 8], "texture": "#0"},
+				"east": {"uv": [2, 0, 2, 8], "texture": "#0"},
+				"south": {"uv": [0, 0, 8, 8], "texture": "#0"},
+				"west": {"uv": [0, 0, 0, 8], "texture": "#0"},
+				"up": {"uv": [0, 0, 8, 0], "texture": "#0"},
+				"down": {"uv": [0, 2, 8, 2], "texture": "#0"}
+			}
+		},
+		{
+			"from": [9.45963, 0, 7.64775],
+			"to": [17.45963, 8, 7.64775],
+			"rotation": {"x": 3.24812, "y": -11.4834, "z": 4.28326, "origin": [9.5, 3.91199, 8.03393]},
+			"faces": {
+				"north": {"uv": [0, 0, 8, 8], "texture": "#0"},
+				"east": {"uv": [0, 0, 0, 8], "texture": "#0"},
+				"south": {"uv": [8, 0, 16, 8], "texture": "#0"},
+				"west": {"uv": [0, 0, 0, 8], "texture": "#0"},
+				"up": {"uv": [0, 0, 4, 0], "texture": "#0"},
+				"down": {"uv": [0, 0, 4, 0], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"head": {
+			"translation": [0, 17.75, -3.75],
+			"scale": [1.5, 1.5, 1.5]
+		}
+	}
+}

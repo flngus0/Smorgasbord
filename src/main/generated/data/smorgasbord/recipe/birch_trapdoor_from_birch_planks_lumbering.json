@@ -1,0 +1,8 @@
+{
+  "type": "smorgasbord:lumbermill",
+  "ingredient": "minecraft:birch_planks",
+  "result": {
+    "count": 8,
+    "id": "minecraft:birch_trapdoor"
+  }
+}

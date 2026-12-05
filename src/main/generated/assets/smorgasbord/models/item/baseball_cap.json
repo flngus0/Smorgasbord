@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "smorgasbord:item/baseball_cap",
+    "layer1": "smorgasbord:item/baseball_cap_overlay"
+  }
+}

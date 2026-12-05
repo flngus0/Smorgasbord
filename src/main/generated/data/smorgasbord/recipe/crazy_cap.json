@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "hats",
+  "key": {
+    "#": "smorgasbord:top_hat",
+    "L": "smorgasbord:baseball_cap",
+    "P": "minecraft:purple_dye",
+    "Y": "minecraft:yellow_dye"
+  },
+  "pattern": [
+    "#Y",
+    "LP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:crazy_cap"
+  }
+}

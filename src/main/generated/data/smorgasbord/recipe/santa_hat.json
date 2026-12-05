@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "hats",
+  "key": {
+    "#": "smorgasbord:moth_fluff",
+    "O": "minecraft:red_wool"
+  },
+  "pattern": [
+    " #",
+    "OO",
+    "##"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:santa_hat"
+  }
+}

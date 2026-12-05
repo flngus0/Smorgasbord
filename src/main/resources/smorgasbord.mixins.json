@@ -3,6 +3,9 @@
   "package": "flingus.smorgasbord.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "astral.ItemEntityMixin",
+    "astral.LivingEntityMixin",
+    "astral.ModelReplacementComponentMixin",
     "wax.AxeItemMixin",
     "wax.BaseSpawnerMixin",
     "wax.BlockBehaviourMixin",
@@ -18,6 +21,13 @@
     "wax.MossyCarpetBlockMixin",
     "wax.ServerExplosionMixin",
     "wax.StateHolderMixin"
+  ],
+  "client": [
+    "astral.client.AvatarRendererMixin",
+    "astral.client.EntityRenderDispatcherAccessor",
+    "astral.client.GameRendererAccessor",
+    "astral.client.ItemModelResolverMixin",
+    "client.ParticleEngineMixin"
   ],
   "injectors": {
     "defaultRequire": 1

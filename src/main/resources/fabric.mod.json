@@ -7,6 +7,10 @@
 	"authors": [
 		"flingus"
 	],
+    "contributors": [
+        "Chaoslly",
+        "PhantomPickle"
+    ],
 	"contact": {
 		"sources": "https://github.com/flngus0/Smorgasbord"
 	},
@@ -22,12 +26,21 @@
         ],
 		"fabric-datagen": [
           "flingus.smorgasbord.client.datagen.SmorgasbordDataGenerator"
-		]
-	},
-	"mixins": [
-		"smorgasbord.mixins.json"
-	],
-	"depends": {
+		],
+        "cardinal-components": [
+          "flingus.smorgasbord.cca.AstralCCA"
+        ]
+    },
+    "custom": {
+      "cardinal-components": [
+        "smorgasbord:astral"
+      ]
+    },
+    "mixins": [
+        "smorgasbord.mixins.json"
+    ],
+    "accessWidener": "smorgasbord.accesswidener",
+    "depends": {
 		"fabricloader": ">=0.15.11",
 		"minecraft": "~1.21.11",
 		"java": ">=21",
