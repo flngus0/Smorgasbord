@@ -3,9 +3,15 @@ package flingus.smorgasbord.index;
 import flingus.smorgasbord.entity.CombatDummyEntity;
 import flingus.smorgasbord.entity.MothEntity;
 import moriyashiine.strawberrylib.api.module.SLibRegistries;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 public class ModEntities {
     public static final EntityType<MothEntity> MOTH = SLibRegistries.registerEntityType("moth",
@@ -27,5 +33,9 @@ public class ModEntities {
     public static void init() {
         FabricDefaultAttributeRegistry.register(MOTH, MothEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(COMBAT_DUMMY, CombatDummyEntity.createAttributes());
+
+        SpawnPlacements.register(MOTH, SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, MothEntity::checkMothSpawnRules);
+
+        BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_FOREST), MobCategory.CREATURE, MOTH, 10, 1, 2);
     }
 }

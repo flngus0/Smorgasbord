@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:nether_bricks",
+    "*": "minecraft:gold_nugget",
+    "G": "minecraft:gold_ingot",
+    "I": "minecraft:iron_ingot",
+    "O": "smorgasbord:onyx_crystal"
+  },
+  "pattern": [
+    "*O*",
+    "I#I",
+    "G#G"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:porter"
+  }
+}

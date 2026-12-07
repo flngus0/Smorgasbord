@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "smorgasbord:golden_flask",
+    "#c:drinks/watery",
+    "smorgasbord:onyx_crystal"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:recall_potion"
+  }
+}

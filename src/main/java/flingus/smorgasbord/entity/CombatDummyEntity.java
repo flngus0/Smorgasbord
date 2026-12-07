@@ -36,7 +36,7 @@ import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public class CombatDummyEntity extends LivingEntity {
     private static final EntityDataAccessor<Boolean> WAXED = SynchedEntityData.defineId(CombatDummyEntity.class, EntityDataSerializers.BOOLEAN);

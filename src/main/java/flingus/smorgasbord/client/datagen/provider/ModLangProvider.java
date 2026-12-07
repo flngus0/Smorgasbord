@@ -3,6 +3,7 @@ package flingus.smorgasbord.client.datagen.provider;
 import flingus.smorgasbord.index.ModBlocks;
 import flingus.smorgasbord.index.ModEntities;
 import flingus.smorgasbord.index.ModItems;
+import flingus.smorgasbord.index.ModSounds;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
@@ -16,13 +17,36 @@ public class ModLangProvider extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(HolderLookup.Provider provider, TranslationBuilder translationBuilder) {
+        translationBuilder.add("itemGroup.smorgasbord", "Smorgasbord");
+        translationBuilder.add("itemGroup.smorgasbord.category.wax_on", "Wax On");
+        translationBuilder.add("itemGroup.smorgasbord.category.astral", "Astral");
+        translationBuilder.add("itemGroup.smorgasbord.category.ornate", "Ornate");
+
         translationBuilder.add("advancements.smorgasbord.obtain_mask.title", "That's what the point of the Mask is");
         translationBuilder.add("advancements.smorgasbord.obtain_mask.description", "Obtain any Mask");
+
+        translationBuilder.add("advancements.smorgasbord.obtain_moth_fluff.title", "Fluffy...");
+        translationBuilder.add("advancements.smorgasbord.obtain_moth_fluff.description", "Brush a Moth to get it's fluff");
+
+        translationBuilder.add("advancements.smorgasbord.link_porters.title", "Now You're Thinking With Porters");
+        translationBuilder.add("advancements.smorgasbord.link_porters.description", "Link two Porters together using a Compass");
 
         translationBuilder.add(ModBlocks.LUMBERMILL, "Lumbermill");
         translationBuilder.add("container.smorgasbord.lumbermill", "Lumbermill");
 
+        translationBuilder.add(ModBlocks.ONYX_BLOCK, "Block of Onyx");
         translationBuilder.add(ModBlocks.NETHER_ONYX_ORE, "Nether Onyx Ore");
+        translationBuilder.add(ModBlocks.PORTER, "Porter");
+        translationBuilder.add("block.smorgasbord.porter.obstructed", "Linked Porter is obstructed!");
+        translationBuilder.add("item.smorgasbord.linking_compass", "Linking Compass");
+        translationBuilder.add("item.smorgasbord.linking_compass.tooltip", "Linking [%s]...");
+        translationBuilder.add("item.smorgasbord.linking_compass.tooltip.distance", "%sm");
+        translationBuilder.add("item.smorgasbord.linking_compass.too_far", "Too far away!");
+
+        translationBuilder.add(ModSounds.PORTER_CHARGE, "Porter Charges");
+        translationBuilder.add(ModSounds.PORTER_LINK, "Linking Compass locks onto Porter");
+        translationBuilder.add(ModSounds.PORTER_UNLINK, "Porter Disconnects");
+        translationBuilder.add(ModSounds.PORTER_TELEPORT, "Porter Ports");
 
         translationBuilder.add(ModItems.MIRROR_OF_SCYRING, "Mirror of Scrying");
         translationBuilder.add(ModItems.LOCKET_OF_TINEA, "Locket of Tinea");

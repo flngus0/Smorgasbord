@@ -6,13 +6,18 @@ import flingus.smorgasbord.item.WaxPasteItem;
 import flingus.smorgasbord.util.AstralProjectionUtil;
 import flingus.smorgasbord.util.WaxUtil;
 import moriyashiine.strawberrylib.api.SLib;
+import moth.butterflyapi.ButterflyApi;
+import moth.butterflyapi.mod.ModContext;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
@@ -30,6 +35,11 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -41,6 +51,7 @@ import java.util.Set;
 
 public class Smorgasbord implements ModInitializer {
     public static final String MOD_ID = "smorgasbord";
+    public static final ModContext MOD = ButterflyApi.mod(MOD_ID, "Smorgasbord");
 
     // This logger is used to write text to the console and the log file.
     // It is considered best practice to use your mod id as the logger's name.
@@ -60,8 +71,14 @@ public class Smorgasbord implements ModInitializer {
         ModDataComponentTypes.init();
         ModParticleTypes.init();
         ModRecipeTypes.init();
+        ModPlacedFeatures.init();
+        ModSounds.init();
+        ModItemGroups.init();
+        ModCriteria.init();
 
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipeTypes.LUMBERING);
+
+        BiomeModifications.addFeature(BiomeSelectors.foundInTheNether(), GenerationStep.Decoration.UNDERGROUND_ORES, ModPlacedFeatures.ORE_NETHER_ONYX);
 
         initEvents();
         AstralProjectionUtil.initEvents();
@@ -73,6 +90,14 @@ public class Smorgasbord implements ModInitializer {
         ServerLivingEntityEvents.AFTER_DAMAGE.register((livingEntity, damageSource, v, v1, b) -> {
             if(livingEntity instanceof ServerPlayer player) {
                 player.getCooldowns().addCooldown(ModItems.RECALL_POTION.getDefaultInstance(), 1200);
+            }
+        });
+
+        LootTableEvents.MODIFY.register((resourceKey, builder, source, provider) -> {
+            if (source.isBuiltin() && BuiltInLootTables.PIGLIN_BARTERING.equals(resourceKey)) {
+                builder.modifyPools(poolBuilder -> {
+                    poolBuilder.add(LootItem.lootTableItem(ModItems.ONYX_CRYSTAL).setWeight(10).apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))));
+                });
             }
         });
 

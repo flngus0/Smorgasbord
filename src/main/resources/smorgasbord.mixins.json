@@ -3,6 +3,7 @@
   "package": "flingus.smorgasbord.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "CompassItemMixin",
     "astral.ItemEntityMixin",
     "astral.LivingEntityMixin",
     "astral.ModelReplacementComponentMixin",
@@ -23,6 +24,7 @@
     "wax.StateHolderMixin"
   ],
   "client": [
+    "AbstractClientPlayerMixin",
     "astral.client.AvatarRendererMixin",
     "astral.client.EntityRenderDispatcherAccessor",
     "astral.client.GameRendererAccessor",

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "smorgasbord:block/porter"
+    },
+    "lit=true": {
+      "model": "smorgasbord:block/porter_lit"
+    }
+  }
+}

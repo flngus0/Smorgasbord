@@ -1,9 +1,11 @@
 package flingus.smorgasbord.client.datagen.provider;
 
+import flingus.smorgasbord.index.ModBlocks;
 import flingus.smorgasbord.index.ModItems;
 import flingus.smorgasbord.recipe.LumbermillRecipe;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -27,6 +29,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         return new RecipeProvider(provider, recipeOutput) {
             @Override
             public void buildRecipes() {
+                threeByThreePacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ONYX_BLOCK, ModItems.ONYX_CRYSTAL);
+                oneToOneConversionRecipe(ModItems.ONYX_CRYSTAL, ModBlocks.ONYX_BLOCK, null, 9);
+
                 shaped(RecipeCategory.TOOLS, ModItems.LUMBERMILL)
                         .define('#', ItemTags.PLANKS)
                         .define('I', Items.IRON_INGOT)
@@ -34,6 +39,18 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .pattern(" I ")
                         .pattern("O#O")
                         .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                        .save(recipeOutput);
+
+                shaped(RecipeCategory.TOOLS, ModItems.PORTER)
+                        .define('#', Items.NETHER_BRICKS)
+                        .define('I', Items.IRON_INGOT)
+                        .define('G', Items.GOLD_INGOT)
+                        .define('*', Items.GOLD_NUGGET)
+                        .define('O', ModItems.ONYX_CRYSTAL)
+                        .pattern("*O*")
+                        .pattern("I#I")
+                        .pattern("G#G")
+                        .unlockedBy(getHasName(ModItems.ONYX_CRYSTAL), has(ModItems.ONYX_CRYSTAL))
                         .save(recipeOutput);
 
                 shaped(RecipeCategory.TOOLS, ModItems.MIRROR_OF_SCYRING)
@@ -54,6 +71,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .pattern("#O#")
                         .pattern(" # ")
                         .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT))
+                        .save(recipeOutput);
+
+                shapeless(RecipeCategory.TOOLS, ModItems.RECALL_POTION)
+                        .requires(ModItems.GOLDEN_FLASK)
+                        .requires(ConventionalItemTags.WATERY_DRINKS)
+                        .requires(ModItems.ONYX_CRYSTAL)
+                        .unlockedBy(getHasName(ModItems.GOLDEN_FLASK), has(ModItems.GOLDEN_FLASK))
                         .save(recipeOutput);
 
                 shaped(RecipeCategory.TOOLS, ModItems.SHIMMERING_BUCKET)

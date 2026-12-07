@@ -4,11 +4,14 @@ import flingus.smorgasbord.Smorgasbord;
 import flingus.smorgasbord.SmorgasbordConfig;
 import flingus.smorgasbord.cca.entity.PlayerComponent;
 import flingus.smorgasbord.client.compat.trinkets.WaxTrinketsCompat;
+import flingus.smorgasbord.client.event.PorterChargeHudEvent;
+import flingus.smorgasbord.client.hud.PorterChargeHudElement;
 import flingus.smorgasbord.client.index.ModParticleRenderTypes;
 import flingus.smorgasbord.client.model.entity.CombatDummyModel;
 import flingus.smorgasbord.client.model.entity.MothModel;
 import flingus.smorgasbord.client.particle.NumberParticle;
 import flingus.smorgasbord.client.particle.NumberParticleGroup;
+import flingus.smorgasbord.client.particle.TeleportRingParticle;
 import flingus.smorgasbord.client.render.WaxedBlockOutlineRenderer;
 import flingus.smorgasbord.client.render.entity.CombatDummyRenderer;
 import flingus.smorgasbord.client.render.entity.MothRenderer;
@@ -18,6 +21,7 @@ import flingus.smorgasbord.client.screen.LumbermillScreen;
 import flingus.smorgasbord.index.*;
 import flingus.smorgasbord.mixin.astral.client.GameRendererAccessor;
 import flingus.smorgasbord.util.WaxUtil;
+import moriyashiine.strawberrylib.api.event.client.DisableHudBarEvent;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -26,14 +30,19 @@ import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 
 public class SmorgasbordClient implements ClientModInitializer {
@@ -45,6 +54,7 @@ public class SmorgasbordClient implements ClientModInitializer {
 
         MenuScreens.register(ModMenuTypes.COMBAT_DUMMY_MENU, CombatDummyScreen::new);
         MenuScreens.register(ModMenuTypes.LUMBERMILL_MENU, LumbermillScreen::new);
+        HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR, Smorgasbord.id("porter_charge"), new PorterChargeHudElement());
 
         if (FabricLoader.getInstance().isModLoaded("trinkets")) {
             WaxTrinketsCompat.init();
@@ -69,17 +79,36 @@ public class SmorgasbordClient implements ClientModInitializer {
         ModParticleRenderTypes.init();
 
         ParticleFactoryRegistry.getInstance().register(ModParticleTypes.NUMBER, (type, level, x, y, z, vx, vy, vz, random) -> new NumberParticle(level, x, y, z, 0, 0, 0, Component.literal("%.1f".formatted(vx)), vz > 0 ? 0xFFFFFF55 : 0xFFFF5555, 1));
+        ParticleFactoryRegistry.getInstance().register(ModParticleTypes.TELEPORT_RING, TeleportRingParticle.Provider::new);
 
         ParticleRendererRegistry.register(ModParticleRenderTypes.NUMBER, NumberParticleGroup::new);
         ParticleRendererRegistry.registerOrdering(ModParticleRenderTypes.NUMBER, ParticleRenderType.SINGLE_QUADS);
     }
 
     private void initEvents() {
+        DisableHudBarEvent.EVENT.register(new PorterChargeHudEvent());
+
         ItemTooltipCallback.EVENT.register((stack, context, type, tooltip) -> {
             Integer height = stack.get(ModDataComponentTypes.GOGGLE_HEIGHT);
+            GlobalPos pos = stack.get(ModDataComponentTypes.LINK_SOURCE);
 
             if (height != null) {
                 tooltip.add(1, Component.translatable("item.smorgasbord.wax_goggles.height", height).withStyle(ChatFormatting.GRAY));
+            }
+
+            if (pos != null) {
+                MutableComponent distanceText;
+
+                if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.level().dimension().equals(pos.dimension())) {
+                    double dist = Math.sqrt(Minecraft.getInstance().player.blockPosition().distSqr(pos.pos()));
+                    ChatFormatting style = dist >= 350 ? ChatFormatting.RED : ChatFormatting.GREEN;
+                    distanceText = Component.literal("%.0f".formatted(dist)).withStyle(style);
+                }
+                else {
+                    distanceText = Component.empty();
+                }
+
+                tooltip.add(1, Component.translatable("item.smorgasbord.linking_compass.tooltip", Component.literal(pos.pos().toShortString()).withStyle(ChatFormatting.GOLD)).append(Component.literal(" (").append(Component.translatable("item.smorgasbord.linking_compass.tooltip.distance", distanceText)).append(Component.literal(")"))).withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
             }
         });
 

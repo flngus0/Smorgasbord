@@ -50,10 +50,15 @@ public class RecallPotionItem extends Item {
 
             var respawnPosition = player.findRespawnPositionAndUseSpawnBlock(false, TeleportTransition.DO_NOTHING);
 
-            if (respawnPosition != null) {
-                player.teleportTo(respawnPosition.position().x, respawnPosition.position().y, respawnPosition.position().z);
-                itemStack.consume(1, player);
-            }
+            player.teleport(new TeleportTransition(
+                    targetLevel,
+                    respawnPosition.position(),
+                    player.getDeltaMovement(),
+                    player.getYRot(),
+                    player.getXRot(),
+                    TeleportTransition.DO_NOTHING
+            ));
+            itemStack.consume(1, player);
 
             SLibUtils.playAnchoredSound(player, SoundEvents.PLAYER_TELEPORT);
         }

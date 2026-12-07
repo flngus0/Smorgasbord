@@ -10,14 +10,13 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
-import net.minecraft.client.data.models.model.ModelTemplate;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TextureMapping;
-import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.block.model.Variant;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import java.util.Optional;
 
@@ -67,6 +66,38 @@ public class ModModelProvider extends FabricModelProvider {
                 MultiVariantGenerator.dispatch(ModBlocks.LUMBERMILL, blockModelGenerators.plainVariant(modelId))
                         .with(ROTATION_HORIZONTAL_FACING)
         );
+
+        Identifier porter = TextureMapping.getBlockTexture(ModBlocks.PORTER);
+
+        Identifier porterModel = ModelTemplates.CUBE_BOTTOM_TOP.create(
+                ModBlocks.PORTER,
+                new TextureMapping()
+                        .put(TextureSlot.PARTICLE, porter.withSuffix("side"))
+                        .put(TextureSlot.SIDE, porter.withSuffix("_side"))
+                        .put(TextureSlot.BOTTOM, porter.withSuffix("_bottom"))
+                        .put(TextureSlot.TOP, porter.withSuffix("_top")),
+                blockModelGenerators.modelOutput
+        );
+
+        Identifier porterActivatedModel = ModelTemplates.CUBE_BOTTOM_TOP.create(
+                Smorgasbord.id("block/porter_lit"),
+                new TextureMapping()
+                        .put(TextureSlot.PARTICLE, porter.withSuffix("side"))
+                        .put(TextureSlot.SIDE, porter.withSuffix("_side"))
+                        .put(TextureSlot.BOTTOM, porter.withSuffix("_bottom"))
+                        .put(TextureSlot.TOP, porter.withSuffix("_top_activated")),
+                blockModelGenerators.modelOutput
+        );
+
+        blockModelGenerators.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(ModBlocks.PORTER)
+                        .with(PropertyDispatch.initial(BlockStateProperties.LIT)
+                                .select(false, variant(new Variant(porterModel)))
+                                .select(true, variant(new Variant(porterActivatedModel)))
+                        )
+        );
+
+        blockModelGenerators.createTrivialCube(ModBlocks.ONYX_BLOCK);
     }
 
     @Override
@@ -83,7 +114,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.createFlatItemModel(ModItems.CRAZY_CAP, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.createFlatItemModel(ModItems.DIMMADONE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.createFlatItemModel(ModItems.SALMON_HAT, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.createFlatItemModel(ModItems.BASEBALL_CAP, ModelTemplates.FLAT_ITEM);
+        generateDyed(itemModelGenerators, ModItems.BASEBALL_CAP);
 
         itemModelGenerators.createFlatItemModel(ModItems.PINK_FLOWER_CROWN, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.createFlatItemModel(ModItems.FALL_FLOWER_CROWN, ModelTemplates.FLAT_ITEM);
@@ -100,8 +131,8 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.createFlatItemModel(ModItems.ROSE_GOLD_FLOWER_CROWN, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.createFlatItemModel(ModItems.ROYAL_FLOWER_CROWN, ModelTemplates.FLAT_ITEM);
 
-        itemModelGenerators.createFlatItemModel(ModItems.CAT_EARS, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.createFlatItemModel(ModItems.BUNNY_EARS, ModelTemplates.FLAT_ITEM);
+        generateDyed(itemModelGenerators, ModItems.CAT_EARS);
+        generateDyed(itemModelGenerators, ModItems.BUNNY_EARS);
         itemModelGenerators.createFlatItemModel(ModItems.MOTH_ANTENNAE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.createFlatItemModel(ModItems.HORNS, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.createFlatItemModel(ModItems.WHISKERS, ModelTemplates.FLAT_ITEM);
@@ -117,5 +148,16 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.createFlatItemModel(ModItems.SLASHER_MASK, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(ModItems.MOTH_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
+    }
+
+    private void generateDyed(ItemModelGenerators generators, Item item) {
+        ModelTemplates.TWO_LAYERED_ITEM.create(
+                ModelLocationUtils.getModelLocation(item),
+                TextureMapping.layered(
+                        TextureMapping.getItemTexture(item),
+                        TextureMapping.getItemTexture(item, "_overlay")
+                ),
+                generators.modelOutput
+        );
     }
 }

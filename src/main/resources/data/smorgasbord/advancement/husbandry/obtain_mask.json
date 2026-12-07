@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:husbandry/root",
+  "parent": "smorgasbord:husbandry/obtain_moth_fluff",
   "criteria": {
     "get_mask": {
       "conditions": {

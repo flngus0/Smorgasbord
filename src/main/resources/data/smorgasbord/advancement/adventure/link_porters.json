@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "smorgasbord:porter"
+    },
+    "title": {
+      "translate": "advancements.smorgasbord.link_porters.title"
+    },
+    "description": {
+      "translate": "advancements.smorgasbord.link_porters.description"
+    },
+    "hidden": false
+  },
+  "criteria": {
+    "porter_link": {
+      "trigger": "smorgasbord:porter_link"
+    }
+  },
+  "requirements": [
+    [
+      "porter_link"
+    ]
+  ]
+}

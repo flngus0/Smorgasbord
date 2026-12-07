@@ -6,13 +6,12 @@ import flingus.smorgasbord.index.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
@@ -26,9 +25,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public class MothEntity extends TamableAnimal {
     public MothEntity(EntityType<? extends TamableAnimal> entityType, Level level) {
@@ -83,6 +85,29 @@ public class MothEntity extends TamableAnimal {
     @Override
     public boolean causeFallDamage(double d, float f, DamageSource damageSource) {
         return false;
+    }
+
+    public static boolean checkMothSpawnRules(EntityType<MothEntity> moth, LevelAccessor levelAccessor, EntitySpawnReason entitySpawnReason, BlockPos blockPos, RandomSource randomSource) {
+        BlockState below = levelAccessor.getBlockState(blockPos.below());
+        boolean spawnable = below.is(BlockTags.ANIMALS_SPAWNABLE_ON) || below.is(BlockTags.LEAVES) || below.is(BlockTags.LOGS);
+
+        if (!spawnable) {
+            return false;
+        }
+
+        if (EntitySpawnReason.ignoresLightRequirements(entitySpawnReason)) {
+            return true;
+        }
+
+        int blockLight = levelAccessor.getBrightness(LightLayer.BLOCK, blockPos);
+        int skyLight = levelAccessor.getBrightness(LightLayer.SKY, blockPos);
+
+        boolean nearLight = blockLight >= 6 && skyLight <= 7;
+
+        int totalLight = levelAccessor.getRawBrightness(blockPos, levelAccessor.getSkyDarken());
+        boolean dimForestSpot = totalLight <= 6;
+
+        return nearLight || dimForestSpot;
     }
 
     @Override

@@ -1,0 +1,38 @@
+{
+  "block.porter.charge": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.beacon.activate"
+      }
+    ],
+    "subtitle": "subtitles.smorgasbord.block.porter.charge"
+  },
+  "block.porter.link": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:item.lodestone_compass.lock"
+      }
+    ],
+    "subtitle": "subtitles.smorgasbord.block.porter.link"
+  },
+  "block.porter.teleport": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.player.teleport"
+      }
+    ],
+    "subtitle": "subtitles.smorgasbord.block.porter.teleport"
+  },
+  "block.porter.unlink": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.beacon.deactivate"
+      }
+    ],
+    "subtitle": "subtitles.smorgasbord.block.porter.unlink"
+  }
+}

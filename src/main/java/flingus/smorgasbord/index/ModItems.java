@@ -21,16 +21,19 @@ public class ModItems {
     public static final Item WAX_GOGGLES = SLibRegistries.registerItem("wax_goggles", Item::new, new Item.Properties().stacksTo(1).component(ModDataComponentTypes.GOGGLE_HEIGHT, 1).component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).build()));
 
     // astral stuff
-    public static final Item ONYX_CRYSTAL = SLibRegistries.registerItem("onyx_crystal");
     public static final Item MOTH_FLUFF = SLibRegistries.registerItem("moth_fluff");
     public static final Item MOTH_SPAWN_EGG = SLibRegistries.registerItem("moth_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(ModEntities.MOTH));
+
+    public static final Item ONYX_CRYSTAL = SLibRegistries.registerItem("onyx_crystal");
     public static final Item GOLDEN_FLASK = SLibRegistries.registerItem("golden_flask");
     public static final Item RECALL_POTION = SLibRegistries.registerItem("recall_potion", RecallPotionItem::new, new Item.Properties().stacksTo(1).usingConvertsTo(GOLDEN_FLASK).component(DataComponents.CONSUMABLE, Consumables.DEFAULT_DRINK));
     public static final Item MIRROR_OF_SCYRING = SLibRegistries.registerItem("mirror_of_scrying", MirrorItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final Item LOCKET_OF_TINEA = SLibRegistries.registerItem("locket_of_tinea", MirrorItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final Item SHIMMERING_BUCKET = SLibRegistries.registerItem("shimmering_bucket", ShimmeringBucketItem::new, new Item.Properties().stacksTo(1));
 
+    public static final Item ONYX_BLOCK = SLibRegistries.registerBlockItem("onyx_block", ModBlocks.ONYX_BLOCK);
     public static final Item NETHER_ONYX_ORE = SLibRegistries.registerBlockItem("nether_onyx_ore", ModBlocks.NETHER_ONYX_ORE);
+    public static final Item PORTER = SLibRegistries.registerBlockItem("porter", ModBlocks.PORTER);
 
     // ornate
     public static final Item HAT_STAND = SLibRegistries.registerBlockItem("hat_stand", ModBlocks.HAT_STAND);

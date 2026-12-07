@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "obtain_moth_fluff": {
+      "conditions": {
+        "items": [
+          {
+            "items": "smorgasbord:moth_fluff"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.smorgasbord.obtain_moth_fluff.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "smorgasbord:moth_fluff"
+    },
+    "title": {
+      "translate": "advancements.smorgasbord.obtain_moth_fluff.title"
+    }
+  },
+  "requirements": [
+    [
+      "obtain_moth_fluff"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "smorgasbord:nether_onyx_ore"
+    "smorgasbord:nether_onyx_ore",
+    "smorgasbord:porter"
   ]
 }
