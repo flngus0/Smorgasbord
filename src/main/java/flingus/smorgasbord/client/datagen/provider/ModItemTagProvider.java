@@ -4,6 +4,7 @@ import flingus.smorgasbord.index.ModItems;
 import flingus.smorgasbord.index.ModTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
@@ -17,7 +18,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider wrapperLookup) {
-        valueLookupBuilder(ModTags.MOTH_USABLE).add(ModItems.MIRROR_OF_SCYRING, ModItems.LOCKET_OF_TINEA, Items.WRITABLE_BOOK, Items.WRITTEN_BOOK);
+        valueLookupBuilder(ModTags.MOTH_USABLE).add(ModItems.MIRROR_OF_SCYRING, ModItems.LOCKET_OF_TINEA, Items.WRITABLE_BOOK, Items.WRITTEN_BOOK).addOptionalTag(ConventionalItemTags.FOODS);
         valueLookupBuilder(ModTags.CAN_BE_PICKED_UP_BY_MOTHS).addOptionalTag(ItemTags.BUNDLES).add(ModItems.LOCKET_OF_TINEA, ModItems.MIRROR_OF_SCYRING, Items.WRITABLE_BOOK, Items.WRITTEN_BOOK);
     }
 }
