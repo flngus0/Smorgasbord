@@ -1,0 +1,8 @@
+{
+  "type": "smorgasbord:lumbermill",
+  "ingredient": "minecraft:stripped_oak_log",
+  "result": {
+    "count": 1,
+    "id": "minecraft:oak_shelf"
+  }
+}

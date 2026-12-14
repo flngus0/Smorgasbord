@@ -2,6 +2,7 @@ package flingus.smorgasbord.entity;
 
 import flingus.smorgasbord.entity.ai.goal.MothSeekLightGoal;
 import flingus.smorgasbord.entity.ai.goal.MothWanderGoal;
+import flingus.smorgasbord.index.ModEntities;
 import flingus.smorgasbord.index.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -15,10 +16,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.TemptGoal;
+import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
@@ -56,22 +54,31 @@ public class MothEntity extends TamableAnimal {
             player.swing(interactionHand);
         }
 
-        if (this.isFood(itemStack) && !this.isTame()) {
-            if (!player.getAbilities().instabuild) {
-                itemStack.shrink(1);
-            }
-
-            if (!this.level().isClientSide()) {
-                if (this.random.nextInt(3) == 0) {
-                    this.tame(player);
-                    this.level().broadcastEntityEvent(this, (byte) 7);
+        if (this.isFood(itemStack)) {
+            if (!this.isTame()) {
+                if (!player.getAbilities().instabuild) {
+                    itemStack.shrink(1);
                 }
-                else {
-                    this.level().broadcastEntityEvent(this, (byte) 6);
-                }
-            }
 
-            return InteractionResult.SUCCESS;
+                if (!this.level().isClientSide()) {
+                    if (this.random.nextInt(3) == 0) {
+                        this.tame(player);
+                        this.level().broadcastEntityEvent(this, (byte) 7);
+                    }
+                    else {
+                        this.level().broadcastEntityEvent(this, (byte) 6);
+                    }
+                }
+
+                return InteractionResult.SUCCESS;
+            }
+            else if (this.level() instanceof ServerLevel && this.getAge() == 0 && !this.isInLove()) {
+                if (!player.getAbilities().instabuild) {
+                    itemStack.shrink(1);
+                }
+                this.setInLove(player);
+                return InteractionResult.SUCCESS;
+            }
         }
 
         return super.mobInteract(player, interactionHand);
@@ -100,12 +107,10 @@ public class MothEntity extends TamableAnimal {
         }
 
         int blockLight = levelAccessor.getBrightness(LightLayer.BLOCK, blockPos);
-        int skyLight = levelAccessor.getBrightness(LightLayer.SKY, blockPos);
+        int skyDarken = levelAccessor.getBrightness(LightLayer.SKY, blockPos) - levelAccessor.getSkyDarken();
 
-        boolean nearLight = blockLight >= 6 && skyLight <= 7;
-
-        int totalLight = levelAccessor.getRawBrightness(blockPos, levelAccessor.getSkyDarken());
-        boolean dimForestSpot = totalLight <= 6;
+        boolean nearLight = blockLight >= 6 && skyDarken <= 7;
+        boolean dimForestSpot = skyDarken <= 6 && blockLight <= 6;
 
         return nearLight || dimForestSpot;
     }
@@ -113,11 +118,12 @@ public class MothEntity extends TamableAnimal {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new TemptGoal(this, 1.0, stack -> stack.is(Items.STRING), false));
-        this.goalSelector.addGoal(2, new MothSeekLightGoal(this, 13, 1.14, 10));
-        this.goalSelector.addGoal(3, new MothWanderGoal(this));
-        this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 6.0f));
-        this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(1, new BreedGoal(this, 1.0));
+        this.goalSelector.addGoal(2, new TemptGoal(this, 1.0, stack -> stack.is(Items.STRING), false));
+        this.goalSelector.addGoal(3, new MothSeekLightGoal(this, 13, 1.14, 10));
+        this.goalSelector.addGoal(4, new MothWanderGoal(this));
+        this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6.0f));
+        this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
     }
 
     @Override
@@ -153,6 +159,6 @@ public class MothEntity extends TamableAnimal {
 
     @Override
     public @Nullable AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob ageableMob) {
-        return null;
+        return (MothEntity)ModEntities.MOTH.create(serverLevel, EntitySpawnReason.BREEDING);
     }
 }

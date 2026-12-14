@@ -12,7 +12,8 @@ public class SmorgasbordDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(ModModelProvider::new);
         pack.addProvider(ModRecipeProvider::new);
         pack.addProvider(ModLangProvider::new);
-        pack.addProvider(ModTagProvider::new);
+        pack.addProvider(ModBlockTagProvider::new);
+        pack.addProvider(ModItemTagProvider::new);
         pack.addProvider(ModSoundProvider::new);
         pack.addProvider((FabricDataGenerator.Pack.Factory<HatModelProvider>) HatModelProvider::new);
 	}

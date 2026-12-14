@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 public class ModEntities {
     public static final EntityType<MothEntity> MOTH = SLibRegistries.registerEntityType("moth",
-            EntityType.Builder.of(MothEntity::new, MobCategory.CREATURE)
+            EntityType.Builder.of(MothEntity::new, MobCategory.AMBIENT)
                     .sized(0.6F, 0.5F)
                     .clientTrackingRange(8)
                     .updateInterval(3)
@@ -34,8 +34,8 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(MOTH, MothEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(COMBAT_DUMMY, CombatDummyEntity.createAttributes());
 
-        SpawnPlacements.register(MOTH, SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, MothEntity::checkMothSpawnRules);
+        SpawnPlacements.register(MOTH, SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, MothEntity::checkMothSpawnRules);
 
-        BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_FOREST), MobCategory.CREATURE, MOTH, 10, 1, 2);
+        BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_FOREST), MobCategory.AMBIENT, MOTH, 10, 1, 2);
     }
 }

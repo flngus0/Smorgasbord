@@ -212,22 +212,6 @@ public class CombatDummyEntity extends LivingEntity {
             return false;
         }
 
-        if (source.is(DamageTypeTags.IGNITES_ARMOR_STANDS)) {
-            if (this.isOnFire()) {
-                this.causeDamage(level, source, 0.15F);
-            }
-            else {
-                this.igniteForSeconds(5.0F);
-            }
-
-            return false;
-        }
-
-        if (source.is(DamageTypeTags.BURNS_ARMOR_STANDS) && this.getHealth() > 0.5F) {
-            this.causeDamage(level, source, 4.0F);
-            return false;
-        }
-
         boolean allowIncrementalBreaking = source.is(DamageTypeTags.CAN_BREAK_ARMOR_STAND);
         boolean shouldKill = source.is(DamageTypeTags.ALWAYS_KILLS_ARMOR_STANDS);
 
@@ -289,19 +273,6 @@ public class CombatDummyEntity extends LivingEntity {
 
     @Override
     public void knockback(double d, double e, double f) {}
-
-    private void causeDamage(ServerLevel level, DamageSource source, float damage) {
-        float health = this.getHealth() - damage;
-
-        if (health <= 0.5F) {
-            this.brokenByAnything(level, source);
-            this.kill(level);
-        }
-        else {
-            this.setHealth(health);
-            this.gameEvent(GameEvent.ENTITY_DAMAGE, source.getEntity());
-        }
-    }
 
     private void brokenByPlayer(ServerLevel level, DamageSource source) {
         ItemStack result = new ItemStack(ModItems.COMBAT_DUMMY);

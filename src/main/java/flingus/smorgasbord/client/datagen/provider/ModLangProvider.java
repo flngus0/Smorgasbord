@@ -73,7 +73,7 @@ public class ModLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModItems.HORNS, "Horns");
         translationBuilder.add(ModItems.WHISKERS, "Whiskers");
         translationBuilder.add(ModItems.CRAZY_CAP, "Crazy Cap");
-        translationBuilder.add(ModItems.DIMMADONE, "Dimmadone");
+        translationBuilder.add(ModItems.DIMMADONE, "Dimmadome");
         translationBuilder.add(ModItems.SALMON_HAT, "Salmon...?");
         translationBuilder.add(ModItems.PINK_FLOWER_CROWN, "Pink Flower Crown");
         translationBuilder.add(ModItems.FALL_FLOWER_CROWN, "Fall Flower Crown");
@@ -100,6 +100,8 @@ public class ModLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModItems.SHY_MASK, "Shy Mask");
         translationBuilder.add(ModItems.STONE_MASK, "Stone Mask");
         translationBuilder.add(ModItems.SLASHER_MASK, "Slasher Mask");
+
+        translationBuilder.add(ModItems.MANNEQUIN_OBLITERATOR, "MANNEQUIN OBLITERATOR 2000000");
 
         translationBuilder.add(ModEntities.MOTH, "Moth");
 

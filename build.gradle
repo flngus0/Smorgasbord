@@ -34,10 +34,6 @@ repositories {
     maven {
         url = "https://maven.midnightdust.eu/releases"
     }
-
-    maven {
-        url = uri("https://api.modrinth.com/maven")
-    }
 }
 
 fabricApi {
@@ -75,8 +71,6 @@ dependencies {
 
     // MidnightLib
     modImplementation include ("eu.midnightdust:midnightlib:${project.midnightlib_version}")
-
-    modImplementation "maven.modrinth:butterfly-api:${project.butterfly_api_version}"
 }
 
 processResources {

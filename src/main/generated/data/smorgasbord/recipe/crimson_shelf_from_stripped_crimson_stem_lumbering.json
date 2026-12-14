@@ -1,0 +1,8 @@
+{
+  "type": "smorgasbord:lumbermill",
+  "ingredient": "minecraft:stripped_crimson_stem",
+  "result": {
+    "count": 1,
+    "id": "minecraft:crimson_shelf"
+  }
+}

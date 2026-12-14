@@ -18,6 +18,7 @@ import flingus.smorgasbord.client.render.entity.MothRenderer;
 import flingus.smorgasbord.client.render.entity.block.HatStandRenderer;
 import flingus.smorgasbord.client.screen.CombatDummyScreen;
 import flingus.smorgasbord.client.screen.LumbermillScreen;
+import flingus.smorgasbord.client.util.PorterChargeHelper;
 import flingus.smorgasbord.index.*;
 import flingus.smorgasbord.mixin.astral.client.GameRendererAccessor;
 import flingus.smorgasbord.util.WaxUtil;
@@ -89,6 +90,9 @@ public class SmorgasbordClient implements ClientModInitializer {
         DisableHudBarEvent.EVENT.register(new PorterChargeHudEvent());
 
         ItemTooltipCallback.EVENT.register((stack, context, type, tooltip) -> {
+            if(stack.is(ModItems.MANNEQUIN_OBLITERATOR)) {
+                tooltip.add(Component.literal("Kills bugged mannequins :("));
+            }
             Integer height = stack.get(ModDataComponentTypes.GOGGLE_HEIGHT);
             GlobalPos pos = stack.get(ModDataComponentTypes.LINK_SOURCE);
 
@@ -115,6 +119,8 @@ public class SmorgasbordClient implements ClientModInitializer {
         ClientLifecycleEvents.CLIENT_STARTED.register(client -> WaxUtil.frozen = true);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            PorterChargeHelper.tickClient(Minecraft.getInstance().player);
+
             if (client.player == null || !SmorgasbordConfig.applyProjectionShader) {
                 return;
             }

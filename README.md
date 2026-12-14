@@ -15,4 +15,7 @@ Random knickknacks and building blocks!
 #### Porters
 - Porters let you teleport between two linked Porters within a close distance! Link Porters together by interacting with them using a compass!
 
-### Hats!
+#### Hats!
+- To craft most hats, you need Moth Fluff, which you get by using a Brush on a moth....
+- Equip em' in your trinket slots, or helmet slot
+- You can equip both Masks and Hats at once, with the trinket slots

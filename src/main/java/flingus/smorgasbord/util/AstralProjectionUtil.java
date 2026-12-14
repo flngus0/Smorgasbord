@@ -3,7 +3,7 @@ package flingus.smorgasbord.util;
 import flingus.smorgasbord.cca.entity.PlayerComponent;
 import flingus.smorgasbord.index.ModEntities;
 import flingus.smorgasbord.index.ModItems;
-import flingus.smorgasbord.item.MirrorItem;
+import flingus.smorgasbord.index.ModTags;
 import moriyashiine.strawberrylib.api.module.SLibUtils;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.*;
@@ -144,7 +144,7 @@ public final class AstralProjectionUtil {
         });
 
         UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
-            if (PlayerComponent.KEY.get(player).isAstralProjecting()) {
+            if (PlayerComponent.KEY.get(player).isAstralProjecting() && !level.getBlockState(hitResult.getBlockPos()).is(ModTags.MOTH_INTERACTABLE)) {
                 return InteractionResult.FAIL;
             }
             return InteractionResult.PASS;
@@ -165,7 +165,7 @@ public final class AstralProjectionUtil {
         });
 
         UseItemCallback.EVENT.register((player, level, interactionHand) -> {
-            if (PlayerComponent.KEY.get(player).isAstralProjecting() && !(player.getItemInHand(interactionHand).getItem() instanceof MirrorItem)) {
+            if (PlayerComponent.KEY.get(player).isAstralProjecting() && !(player.getItemInHand(interactionHand).is(ModTags.MOTH_USABLE))) {
                 return InteractionResult.FAIL;
             }
             return InteractionResult.PASS;

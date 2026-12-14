@@ -6,8 +6,6 @@ import flingus.smorgasbord.item.WaxPasteItem;
 import flingus.smorgasbord.util.AstralProjectionUtil;
 import flingus.smorgasbord.util.WaxUtil;
 import moriyashiine.strawberrylib.api.SLib;
-import moth.butterflyapi.ButterflyApi;
-import moth.butterflyapi.mod.ModContext;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -51,7 +49,6 @@ import java.util.Set;
 
 public class Smorgasbord implements ModInitializer {
     public static final String MOD_ID = "smorgasbord";
-    public static final ModContext MOD = ButterflyApi.mod(MOD_ID, "Smorgasbord");
 
     // This logger is used to write text to the console and the log file.
     // It is considered best practice to use your mod id as the logger's name.
@@ -159,13 +156,6 @@ public class Smorgasbord implements ModInitializer {
             for (BlockPos pos : firstPass) {
                 BlockState neighborState = serverLevel.getBlockState(pos);
                 targets.addAll(WaxUtil.getConnectedPositions(neighborState, pos));
-            }
-
-            for (BlockPos pos : targets) {
-                BlockState current = serverLevel.getBlockState(pos);
-                if (ModProperties.isWaxed(current)) {
-                    serverLevel.setBlock(pos, ModProperties.withWaxed(current, false), Block.UPDATE_ALL);
-                }
             }
         });
 

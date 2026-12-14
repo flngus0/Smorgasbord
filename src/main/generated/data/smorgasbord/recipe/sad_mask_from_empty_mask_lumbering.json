@@ -1,0 +1,8 @@
+{
+  "type": "smorgasbord:lumbermill",
+  "ingredient": "smorgasbord:empty_mask",
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:sad_mask"
+  }
+}

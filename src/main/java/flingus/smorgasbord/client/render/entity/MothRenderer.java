@@ -1,5 +1,6 @@
 package flingus.smorgasbord.client.render.entity;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import flingus.smorgasbord.Smorgasbord;
 import flingus.smorgasbord.cca.entity.PlayerComponent;
 import flingus.smorgasbord.client.model.entity.MothModel;
@@ -43,6 +44,13 @@ public class MothRenderer extends MobRenderer<MothEntity, MothRenderState, MothM
             return ARGB.multiply(baseColor, astralTint);
         }
         return super.getModelTint(livingEntityRenderState);
+    }
+
+    @Override
+    protected void scale(MothRenderState livingEntityRenderState, PoseStack poseStack) {
+        if (livingEntityRenderState.isBaby) {
+            poseStack.scale(0.56F, 0.56F, 0.56F);
+        }
     }
 
     @Override

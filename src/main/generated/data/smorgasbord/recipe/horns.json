@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "smorgasbord:moth_fluff",
+    "smorgasbord:moth_fluff",
+    "minecraft:goat_horn"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:horns"
+  }
+}

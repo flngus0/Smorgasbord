@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#minecraft:bundles",
+      "required": false
+    },
+    "smorgasbord:locket_of_tinea",
+    "smorgasbord:mirror_of_scrying",
+    "minecraft:writable_book",
+    "minecraft:written_book"
+  ]
+}

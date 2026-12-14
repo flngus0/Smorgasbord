@@ -26,7 +26,7 @@ public class WaxedBlockOutlineRenderer {
 
             if (client.player == null || client.level == null) return;
 
-            if (!(FabricLoader.getInstance().isModLoaded("trinkets") && WaxTrinketsCompat.hasTrinket()) && !client.player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.WAX_GOGGLES)) return;
+            if (!(FabricLoader.getInstance().isModLoaded("trinkets") && WaxTrinketsCompat.hasWaxGoggles()) && !client.player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.WAX_GOGGLES)) return;
 
             BlockPos playerPos = client.player.blockPosition();
             int minChunkX = (playerPos.getX() - RADIUS) >> 4;

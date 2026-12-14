@@ -1,4 +1,3 @@
-
 package flingus.smorgasbord.client.util;
 
 import flingus.smorgasbord.block.PorterBlock;
@@ -19,7 +18,7 @@ public class PorterChargeHelper {
     private static boolean triggered = false;
 
     public static void tickClient(Player player) {
-        if (player == null || !player.level().isClientSide() || player.isSpectator()) {
+        if (player == null || player.level() == null || !player.level().isClientSide() || player.isSpectator()) {
             reset();
             return;
         }
@@ -36,7 +35,7 @@ public class PorterChargeHelper {
         prevCharge = chargeTicks;
         chargeTicks = Math.min(chargeTicks + 1, 200);
 
-        if (chargeTicks >= 200) {
+        if (chargeTicks == 200) {
             triggered = true;
             chargeTicks = 0;
             prevCharge = 0;
@@ -50,7 +49,11 @@ public class PorterChargeHelper {
     }
 
     public static float getChargeProgress(Player player) {
-        if (player == null || player.isSpectator() || !player.level().isClientSide()) {
+        if (player == null || player.level() == null || player.isSpectator() || !player.level().isClientSide()) {
+            return 0.0f;
+        }
+
+        if (!isStandingOnLinkedPorter(player)) {
             return 0.0f;
         }
 
@@ -62,7 +65,6 @@ public class PorterChargeHelper {
         float interpolated = Mth.lerp(partialTick, prevCharge, chargeTicks);
         return Mth.clamp(interpolated / 200, 0.0f, 1.0f);
     }
-
 
     private static boolean isStandingOnLinkedPorter(Player player) {
         AABB box = player.getBoundingBox().inflate(-0.1, 0.0, -0.1);

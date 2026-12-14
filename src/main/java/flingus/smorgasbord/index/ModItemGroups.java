@@ -1,76 +1,78 @@
 package flingus.smorgasbord.index;
 
 import flingus.smorgasbord.Smorgasbord;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
-
-import static flingus.smorgasbord.Smorgasbord.MOD;
+import net.minecraft.world.item.ItemStack;
 
 public class ModItemGroups {
-    public static final CreativeModeTab SMORGASBORD_TAB =
-            MOD.tabBuilder("smorgasbord")
-                    .icon(ModItems.WAX_GOGGLES)
-                    .translationKey("itemGroup.smorgasbord")
-                    .category("wax_on", Component.translatable("itemGroup.smorgasbord.category.wax_on"), category -> category
-                            .backgroundTexture(Smorgasbord.id("textures/gui/wax_on_tab.png"))
-                            .alignLeft()
-                            .borderColor("#9e3107")
-                            .add(ModItems.WAX_GOGGLES, ModItems.WAX_PASTE, ModItems.WET_WIPE)
-                    )
-                    .category("astral", Component.translatable("itemGroup.smorgasbord.category.astral"), category -> category
-                            .backgroundTexture(Smorgasbord.id("textures/gui/astral_tab.png"))
-                            .alignLeft()
-                            .borderColor("#06081a")
-                            .add(ModItems.ONYX_CRYSTAL, ModItems.ONYX_BLOCK, ModItems.NETHER_ONYX_ORE, ModItems.PORTER, ModItems.MIRROR_OF_SCYRING, ModItems.LOCKET_OF_TINEA, ModItems.SHIMMERING_BUCKET, ModItems.GOLDEN_FLASK, ModItems.RECALL_POTION, ModItems.MOTH_SPAWN_EGG)
-                    )
-                    .category("ornate", Component.translatable("itemGroup.smorgasbord.category.ornate"), category -> category
-                            .backgroundTexture(Smorgasbord.id("textures/gui/ornate_tab.png"))
-                            .alignLeft()
-                            .borderColor("#67502c")
-                            .add(
-                                    ModItems.LUMBERMILL,
-                                    ModItems.HAT_STAND,
-                                    ModItems.COMBAT_DUMMY,
-                                    ModItems.MOTH_FLUFF,
-                                    ModItems.TOP_HAT,
-                                    ModItems.BOWSER_TOP_HAT,
-                                    ModItems.DIMMADONE,
-                                    ModItems.SANTA_HAT,
-                                    ModItems.CRAZY_CAP,
-                                    ModItems.BASEBALL_CAP,
-                                    ModItems.SALMON_HAT,
-                                    ModItems.CAT_EARS,
-                                    ModItems.BUNNY_EARS,
-                                    ModItems.MOTH_ANTENNAE,
-                                    ModItems.HORNS,
-                                    ModItems.WHISKERS,
-                                    ModItems.PINK_FLOWER_CROWN,
-                                    ModItems.FALL_FLOWER_CROWN,
-                                    ModItems.TRANS_FLOWER_CROWN,
-                                    ModItems.BLACK_ROSE_FLOWER_CROWN,
-                                    ModItems.BLUE_FLOWER_CROWN,
-                                    ModItems.DAWN_FLOWER_CROWN,
-                                    ModItems.DARK_ROSE_FLOWER_CROWN,
-                                    ModItems.EYEBLOSSOM_FLOWER_CROWN,
-                                    ModItems.GREEN_FLOWER_CROWN,
-                                    ModItems.LUCKY_FLOWER_CROWN,
-                                    ModItems.PURPLE_FLOWER_CROWN,
-                                    ModItems.RED_FLOWER_CROWN,
-                                    ModItems.ROSE_GOLD_FLOWER_CROWN,
-                                    ModItems.ROYAL_FLOWER_CROWN,
-                                    ModItems.EMPTY_MASK,
-                                    ModItems.JOYOUS_MASK,
-                                    ModItems.SAD_MASK,
-                                    ModItems.FLUSHED_MASK,
-                                    ModItems.ANGRY_MASK,
-                                    ModItems.EVIL_MASK,
-                                    ModItems.SHY_MASK,
-                                    ModItems.STONE_MASK,
-                                    ModItems.SLASHER_MASK
-                                    )
-                    )
-                    .categoryOrder("wax_on", "astral", "ornate")
-                    .build();
+    public static final CreativeModeTab SMORGASBORD_TAB = Registry.register(
+            BuiltInRegistries.CREATIVE_MODE_TAB,
+            Smorgasbord.id("smorgasbord"),
+            FabricItemGroup.builder()
+                    .icon(() -> new ItemStack(ModItems.WAX_GOGGLES))
+                    .title(Component.translatable("itemGroup.smorgasbord"))
+                    .displayItems((itemDisplayParameters, output) -> {
+                        output.accept(ModItems.WAX_GOGGLES);
+                        output.accept(ModItems.WAX_PASTE);
+                        output.accept(ModItems.WET_WIPE);
 
-    public static void init(){}
+                        output.accept(ModItems.ONYX_CRYSTAL);
+                        output.accept(ModItems.ONYX_BLOCK);
+                        output.accept(ModItems.NETHER_ONYX_ORE);
+                        output.accept(ModItems.PORTER);
+                        output.accept(ModItems.MIRROR_OF_SCYRING);
+                        output.accept(ModItems.LOCKET_OF_TINEA);
+                        output.accept(ModItems.SHIMMERING_BUCKET);
+                        output.accept(ModItems.GOLDEN_FLASK);
+                        output.accept(ModItems.RECALL_POTION);
+                        output.accept(ModItems.MOTH_SPAWN_EGG);
+
+                        output.accept(ModItems.LUMBERMILL);
+                        output.accept(ModItems.HAT_STAND);
+                        output.accept(ModItems.COMBAT_DUMMY);
+                        output.accept(ModItems.MOTH_FLUFF);
+                        output.accept(ModItems.TOP_HAT);
+                        output.accept(ModItems.BOWSER_TOP_HAT);
+                        output.accept(ModItems.DIMMADONE);
+                        output.accept(ModItems.SANTA_HAT);
+                        output.accept(ModItems.CRAZY_CAP);
+                        output.accept(ModItems.BASEBALL_CAP);
+                        output.accept(ModItems.SALMON_HAT);
+                        output.accept(ModItems.CAT_EARS);
+                        output.accept(ModItems.BUNNY_EARS);
+                        output.accept(ModItems.MOTH_ANTENNAE);
+                        output.accept(ModItems.HORNS);
+                        output.accept(ModItems.WHISKERS);
+                        output.accept(ModItems.PINK_FLOWER_CROWN);
+                        output.accept(ModItems.FALL_FLOWER_CROWN);
+                        output.accept(ModItems.TRANS_FLOWER_CROWN);
+                        output.accept(ModItems.BLACK_ROSE_FLOWER_CROWN);
+                        output.accept(ModItems.BLUE_FLOWER_CROWN);
+                        output.accept(ModItems.DAWN_FLOWER_CROWN);
+                        output.accept(ModItems.DARK_ROSE_FLOWER_CROWN);
+                        output.accept(ModItems.EYEBLOSSOM_FLOWER_CROWN);
+                        output.accept(ModItems.GREEN_FLOWER_CROWN);
+                        output.accept(ModItems.LUCKY_FLOWER_CROWN);
+                        output.accept(ModItems.PURPLE_FLOWER_CROWN);
+                        output.accept(ModItems.RED_FLOWER_CROWN);
+                        output.accept(ModItems.ROSE_GOLD_FLOWER_CROWN);
+                        output.accept(ModItems.ROYAL_FLOWER_CROWN);
+                        output.accept(ModItems.EMPTY_MASK);
+                        output.accept(ModItems.JOYOUS_MASK);
+                        output.accept(ModItems.SAD_MASK);
+                        output.accept(ModItems.FLUSHED_MASK);
+                        output.accept(ModItems.ANGRY_MASK);
+                        output.accept(ModItems.EVIL_MASK);
+                        output.accept(ModItems.SHY_MASK);
+                        output.accept(ModItems.STONE_MASK);
+                        output.accept(ModItems.SLASHER_MASK);
+                    })
+                    .build()
+    );
+
+    public static void init() {}
 }

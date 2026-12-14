@@ -107,6 +107,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.RECALL_POTION, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.SHIMMERING_BUCKET, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.COMBAT_DUMMY, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.MANNEQUIN_OBLITERATOR, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.createFlatItemModel(ModItems.TOP_HAT, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.createFlatItemModel(ModItems.BOWSER_TOP_HAT, ModelTemplates.FLAT_ITEM);

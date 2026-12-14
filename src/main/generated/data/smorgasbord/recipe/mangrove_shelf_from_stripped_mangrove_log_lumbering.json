@@ -1,0 +1,8 @@
+{
+  "type": "smorgasbord:lumbermill",
+  "ingredient": "minecraft:stripped_mangrove_log",
+  "result": {
+    "count": 1,
+    "id": "minecraft:mangrove_shelf"
+  }
+}

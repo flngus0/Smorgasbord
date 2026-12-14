@@ -15,6 +15,9 @@ import java.util.List;
 public class ModItems {
     public static final Item LUMBERMILL = SLibRegistries.registerBlockItem("lumbermill", ModBlocks.LUMBERMILL);
 
+    //debugslop
+    public static final Item MANNEQUIN_OBLITERATOR = SLibRegistries.registerItem("mannequin_obliterator", MannequinObliteratorItem::new);
+
     // wax stuff
     public static final Item WAX_PASTE = SLibRegistries.registerItem("wax_paste", WaxPasteItem::new, new Item.Properties().enchantable(15).component(DataComponents.TOOL, new Tool(List.of(), 1.0F, 1, true)).durability(128));
     public static final Item WET_WIPE = SLibRegistries.registerItem("wet_wipe", WetWipeItem::new, new Item.Properties().enchantable(15).component(DataComponents.TOOL, new Tool(List.of(), 1.0F, 1, true)).durability(16));

@@ -205,6 +205,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.MOTH_FLUFF), has(ModItems.MOTH_FLUFF))
                         .save(recipeOutput);
 
+                shapeless(RecipeCategory.TOOLS, ModItems.HORNS)
+                        .requires(ModItems.MOTH_FLUFF)
+                        .requires(ModItems.MOTH_FLUFF)
+                        .requires(Items.GOAT_HORN)
+                        .unlockedBy(getHasName(Items.GOAT_HORN), has(Items.GOAT_HORN))
+                        .save(recipeOutput);
+
                 shaped(RecipeCategory.MISC, ModItems.WHISKERS)
                         .group("hats")
                         .define('#', ModItems.MOTH_FLUFF)
@@ -336,59 +343,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.MOTH_FLUFF), has(ModItems.MOTH_FLUFF))
                         .save(recipeOutput);
 
-                shapeless(RecipeCategory.MISC, ModItems.JOYOUS_MASK)
-                        .group("masks")
-                        .requires(ModItems.EMPTY_MASK)
-                        .requires(Items.SUNFLOWER)
-                        .requires(Items.YELLOW_DYE)
-                        .unlockedBy(getHasName(ModItems.EMPTY_MASK), has(ModItems.EMPTY_MASK))
-                        .save(recipeOutput);
+                lumbermillFromItem(RecipeCategory.MISC, ModItems.JOYOUS_MASK, ModItems.EMPTY_MASK, 1);
+                lumbermillFromItem(RecipeCategory.MISC, ModItems.SAD_MASK, ModItems.EMPTY_MASK, 1);
+                lumbermillFromItem(RecipeCategory.MISC, ModItems.FLUSHED_MASK, ModItems.EMPTY_MASK, 1);
+                lumbermillFromItem(RecipeCategory.MISC, ModItems.ANGRY_MASK, ModItems.EMPTY_MASK, 1);
+                lumbermillFromItem(RecipeCategory.MISC, ModItems.EVIL_MASK, ModItems.EMPTY_MASK, 1);
+                lumbermillFromItem(RecipeCategory.MISC, ModItems.SHY_MASK, ModItems.EMPTY_MASK, 1);
+                lumbermillFromItem(RecipeCategory.MISC, ModItems.STONE_MASK, ModItems.EMPTY_MASK, 1);
+                lumbermillFromItem(RecipeCategory.MISC, ModItems.SLASHER_MASK, ModItems.EMPTY_MASK, 1);
 
-                shapeless(RecipeCategory.MISC, ModItems.SAD_MASK)
-                        .group("masks")
-                        .requires(ModItems.EMPTY_MASK)
-                        .requires(Items.GHAST_TEAR)
-                        .requires(Items.YELLOW_DYE)
-                        .unlockedBy(getHasName(ModItems.EMPTY_MASK), has(ModItems.EMPTY_MASK))
-                        .save(recipeOutput);
-
-                shapeless(RecipeCategory.MISC, ModItems.FLUSHED_MASK)
-                        .group("masks")
-                        .requires(ModItems.EMPTY_MASK)
-                        .requires(Items.PINK_DYE)
-                        .requires(Items.YELLOW_DYE)
-                        .unlockedBy(getHasName(ModItems.EMPTY_MASK), has(ModItems.EMPTY_MASK))
-                        .save(recipeOutput);
-
-                shapeless(RecipeCategory.MISC, ModItems.ANGRY_MASK)
-                        .group("masks")
-                        .requires(ModItems.EMPTY_MASK)
-                        .requires(Items.BLAZE_POWDER)
-                        .requires(Items.RED_DYE)
-                        .unlockedBy(getHasName(ModItems.EMPTY_MASK), has(ModItems.EMPTY_MASK))
-                        .save(recipeOutput);
-
-                shapeless(RecipeCategory.MISC, ModItems.EVIL_MASK)
-                        .group("masks")
-                        .requires(ModItems.ANGRY_MASK)
-                        .requires(Items.PURPLE_DYE)
-                        .unlockedBy(getHasName(ModItems.EMPTY_MASK), has(ModItems.EMPTY_MASK))
-                        .save(recipeOutput);
-
-                shapeless(RecipeCategory.MISC, ModItems.SHY_MASK)
-                        .group("masks")
-                        .requires(ModItems.EMPTY_MASK)
-                        .requires(Items.BLACK_DYE)
-                        .unlockedBy(getHasName(ModItems.EMPTY_MASK), has(ModItems.EMPTY_MASK))
-                        .save(recipeOutput);
-
-                shapeless(RecipeCategory.MISC, ModItems.STONE_MASK)
-                        .group("masks")
-                        .requires(ModItems.EMPTY_MASK)
-                        .requires(ItemTags.STONE_TOOL_MATERIALS)
-                        .unlockedBy(getHasName(ModItems.EMPTY_MASK), has(ModItems.EMPTY_MASK))
-                        .save(recipeOutput);
-
+                // lumbermill
                 AxeItem.STRIPPABLES.forEach((unstrippedBlock, strippedBlock) -> {
                     lumbermillFromItem(RecipeCategory.BUILDING_BLOCKS, strippedBlock, unstrippedBlock, 1);
                 });
@@ -425,6 +389,18 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
                 lumbermillFromItem(RecipeCategory.BUILDING_BLOCKS, Items.WARPED_DOOR, Items.WARPED_PLANKS, 1);
                 lumbermillFromItem(RecipeCategory.BUILDING_BLOCKS, Items.WARPED_TRAPDOOR, Items.WARPED_PLANKS, 8);
+
+                lumbermillFromItem(RecipeCategory.DECORATIONS, Items.OAK_SHELF, Items.STRIPPED_OAK_LOG, 1);
+                lumbermillFromItem(RecipeCategory.DECORATIONS, Items.SPRUCE_SHELF, Items.STRIPPED_SPRUCE_LOG, 1);
+                lumbermillFromItem(RecipeCategory.DECORATIONS, Items.BIRCH_SHELF, Items.STRIPPED_BIRCH_LOG, 1);
+                lumbermillFromItem(RecipeCategory.DECORATIONS, Items.JUNGLE_SHELF, Items.STRIPPED_JUNGLE_LOG, 1);
+                lumbermillFromItem(RecipeCategory.DECORATIONS, Items.ACACIA_SHELF, Items.STRIPPED_ACACIA_LOG, 1);
+                lumbermillFromItem(RecipeCategory.DECORATIONS, Items.DARK_OAK_SHELF, Items.STRIPPED_DARK_OAK_LOG, 1);
+                lumbermillFromItem(RecipeCategory.DECORATIONS, Items.MANGROVE_SHELF, Items.STRIPPED_MANGROVE_LOG, 1);
+                lumbermillFromItem(RecipeCategory.DECORATIONS, Items.CHERRY_SHELF, Items.STRIPPED_CHERRY_LOG, 1);
+                lumbermillFromItem(RecipeCategory.DECORATIONS, Items.PALE_OAK_SHELF, Items.STRIPPED_PALE_OAK_LOG, 1);
+                lumbermillFromItem(RecipeCategory.DECORATIONS, Items.CRIMSON_SHELF, Items.STRIPPED_CRIMSON_STEM, 1);
+                lumbermillFromItem(RecipeCategory.DECORATIONS, Items.WARPED_SHELF, Items.STRIPPED_WARPED_STEM, 1);
 
                 lumbermillFromItems(RecipeCategory.BUILDING_BLOCKS, Items.OAK_PLANKS, Items.OAK_LOG, 4, Items.STRIPPED_OAK_LOG, Items.OAK_WOOD, Items.STRIPPED_OAK_WOOD);
                 lumbermillFromItems(RecipeCategory.BUILDING_BLOCKS, Items.SPRUCE_PLANKS, Items.SPRUCE_LOG, 4, Items.STRIPPED_SPRUCE_LOG, Items.SPRUCE_WOOD, Items.STRIPPED_SPRUCE_WOOD);
