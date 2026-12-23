@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_top",
+  "textures": {
+    "side": "smorgasbord:block/uranium_rod_block_side",
+    "top": "smorgasbord:block/uranium_rod_block_top"
+  }
+}

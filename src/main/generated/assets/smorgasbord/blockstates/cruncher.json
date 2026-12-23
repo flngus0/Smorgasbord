@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "smorgasbord:block/cruncher",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "smorgasbord:block/cruncher",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "smorgasbord:block/cruncher"
+    },
+    "facing=south": {
+      "model": "smorgasbord:block/cruncher",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "smorgasbord:block/cruncher",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "smorgasbord:block/cruncher",
+      "y": 270
+    }
+  }
+}

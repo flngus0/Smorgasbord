@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "smorgasbord:uranium_rod",
+    "smorgasbord:uranium_rod",
+    "smorgasbord:uranium_rod",
+    "smorgasbord:uranium_rod",
+    "smorgasbord:uranium_rod",
+    "smorgasbord:uranium_rod",
+    "smorgasbord:uranium_rod",
+    "smorgasbord:uranium_rod",
+    "smorgasbord:uranium_rod"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:uranium_rod_block"
+  }
+}

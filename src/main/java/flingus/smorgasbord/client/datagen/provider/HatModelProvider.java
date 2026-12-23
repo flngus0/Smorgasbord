@@ -37,6 +37,7 @@ public class HatModelProvider implements DataProvider {
                 generateHat(ModItems.CRAZY_CAP, cache, false),
                 generateHat(ModItems.SALMON_HAT, cache, false),
                 generateHat(ModItems.DIMMADONE, cache, false),
+                generateHat(ModItems.SUMMERTIME_HAT, cache, false),
                 generateFlowerCrown(ModItems.PINK_FLOWER_CROWN, cache),
                 generateFlowerCrown(ModItems.FALL_FLOWER_CROWN, cache),
                 generateFlowerCrown(ModItems.TRANS_FLOWER_CROWN, cache),

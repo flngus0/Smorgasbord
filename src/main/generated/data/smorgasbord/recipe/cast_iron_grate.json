@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "cast_iron_grate",
+  "key": {
+    "M": "smorgasbord:cast_iron_block"
+  },
+  "pattern": [
+    " M ",
+    "M M",
+    " M "
+  ],
+  "result": {
+    "count": 4,
+    "id": "smorgasbord:cast_iron_grate"
+  }
+}

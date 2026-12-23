@@ -84,7 +84,7 @@ public class PorterBlock extends Block implements EntityBlock {
             return InteractionResult.PASS;
         }
 
-        double maxDistance = 350;
+        double maxDistance = 500;
         double maxDistSq = maxDistance * maxDistance;
 
         if (posA.distSqr(clickedPos) > maxDistSq) {

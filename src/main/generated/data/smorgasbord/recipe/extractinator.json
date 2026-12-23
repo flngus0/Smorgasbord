@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "smorgasbord:cast_iron_ingot",
+    "D": "minecraft:polished_deepslate",
+    "R": "minecraft:redstone",
+    "T": "minecraft:tuff"
+  },
+  "pattern": [
+    "T#T",
+    "#R#",
+    "DDD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:extractinator"
+  }
+}

@@ -20,7 +20,10 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.Mannequin;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
@@ -165,10 +168,24 @@ public final class AstralProjectionUtil {
         });
 
         UseItemCallback.EVENT.register((player, level, interactionHand) -> {
-            if (PlayerComponent.KEY.get(player).isAstralProjecting() && !(player.getItemInHand(interactionHand).is(ModTags.MOTH_USABLE))) {
-                return InteractionResult.FAIL;
+            PlayerComponent data = PlayerComponent.KEY.get(player);
+            if (!data.isAstralProjecting()) {
+                return InteractionResult.PASS;
             }
-            return InteractionResult.PASS;
+
+            ItemStack stack = player.getItemInHand(interactionHand);
+            if (stack.is(ModTags.MOTH_USABLE)) {
+                return InteractionResult.PASS;
+            }
+
+            HitResult hit = player.pick(player.blockInteractionRange(), 0.0F, false);
+            if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK) {
+                if (level.getBlockState(blockHit.getBlockPos()).is(ModTags.MOTH_INTERACTABLE)) {
+                    return InteractionResult.PASS;
+                }
+            }
+
+            return InteractionResult.FAIL;
         });
 
         ServerLivingEntityEvents.AFTER_DEATH.register((livingEntity, damageSource) -> {

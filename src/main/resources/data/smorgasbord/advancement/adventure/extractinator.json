@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "smorgasbord:extractinator"
+    },
+    "title": {
+      "translate": "advancements.smorgasbord.extractinator.title"
+    },
+    "description": {
+      "translate": "advancements.smorgasbord.extractinator.description"
+    }
+  },
+  "criteria": {
+    "extractinator": {
+      "trigger": "smorgasbord:fuel_extractinator"
+    }
+  },
+  "requirements": [
+    [
+      "extractinator"
+    ]
+  ]
+}

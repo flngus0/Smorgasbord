@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "smorgasbord:block/cut_marble_slab"
+    },
+    "type=double": {
+      "model": "smorgasbord:block/cut_marble"
+    },
+    "type=top": {
+      "model": "smorgasbord:block/cut_marble_slab_top"
+    }
+  }
+}

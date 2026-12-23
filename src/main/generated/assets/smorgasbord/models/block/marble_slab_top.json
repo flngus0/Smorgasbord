@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "smorgasbord:block/marble",
+    "side": "smorgasbord:block/marble",
+    "top": "smorgasbord:block/marble"
+  }
+}

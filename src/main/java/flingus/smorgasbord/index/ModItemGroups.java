@@ -30,11 +30,15 @@ public class ModItemGroups {
                         output.accept(ModItems.GOLDEN_FLASK);
                         output.accept(ModItems.RECALL_POTION);
                         output.accept(ModItems.MOTH_SPAWN_EGG);
+                        output.accept(ModItems.MOTH_FLUFF);
+                        output.accept(ModItems.MOTH_FLUFF_BLOCK);
 
                         output.accept(ModItems.LUMBERMILL);
+                        output.accept(ModItems.GOLDEN_SERVICE_BELL);
+                        output.accept(ModItems.CAST_IRON_SERVICE_BELL);
                         output.accept(ModItems.HAT_STAND);
                         output.accept(ModItems.COMBAT_DUMMY);
-                        output.accept(ModItems.MOTH_FLUFF);
+                        output.accept(ModItems.OFFICE_CHAIR);
                         output.accept(ModItems.TOP_HAT);
                         output.accept(ModItems.BOWSER_TOP_HAT);
                         output.accept(ModItems.DIMMADONE);
@@ -42,6 +46,8 @@ public class ModItemGroups {
                         output.accept(ModItems.CRAZY_CAP);
                         output.accept(ModItems.BASEBALL_CAP);
                         output.accept(ModItems.SALMON_HAT);
+                        output.accept(ModItems.SUMMERTIME_HAT);
+
                         output.accept(ModItems.CAT_EARS);
                         output.accept(ModItems.BUNNY_EARS);
                         output.accept(ModItems.MOTH_ANTENNAE);
@@ -70,6 +76,57 @@ public class ModItemGroups {
                         output.accept(ModItems.SHY_MASK);
                         output.accept(ModItems.STONE_MASK);
                         output.accept(ModItems.SLASHER_MASK);
+
+                        output.accept(ModItems.RAW_URANIUM);
+                        output.accept(ModItems.RAW_URANIUM_BLOCK);
+                        output.accept(ModItems.URANIUM_ROD);
+                        output.accept(ModItems.URANIUM_ROD_BLOCK);
+
+                        output.accept(ModItems.EXTRACTINATOR);
+                        output.accept(ModItems.CRUNCHER);
+
+                        output.accept(ModItems.ROACH_SPAWN_EGG);
+
+                        output.accept(ModItems.CAST_IRON_INGOT);
+                        output.accept(ModItems.CAST_IRON_NUGGET);
+                        output.accept(ModItems.CAST_IRON_BLOCK);
+                        output.accept(ModItems.CUT_CAST_IRON);
+                        output.accept(ModItems.CUT_CAST_IRON_STAIRS);
+                        output.accept(ModItems.CUT_CAST_IRON_SLAB);
+                        output.accept(ModItems.CAST_IRON_GRATE);
+                        output.accept(ModItems.CAST_IRON_DOOR);
+                        output.accept(ModItems.CAST_IRON_TRAPDOOR);
+
+                        output.accept(ModItems.CROWBAR);
+                        output.accept(ModItems.SCIENCE_GOGGLES);
+
+                        output.accept(ModItems.MARBLE);
+                        output.accept(ModItems.MARBLE_STAIRS);
+                        output.accept(ModItems.MARBLE_SLAB);
+                        output.accept(ModItems.MARBLE_WALL);
+
+                        output.accept(ModItems.COBBLED_MARBLE);
+                        output.accept(ModItems.COBBLED_MARBLE_STAIRS);
+                        output.accept(ModItems.COBBLED_MARBLE_SLAB);
+                        output.accept(ModItems.COBBLED_MARBLE_WALL);
+
+                        output.accept(ModItems.CHISELED_MARBLE);
+
+                        output.accept(ModItems.POLISHED_MARBLE);
+                        output.accept(ModItems.POLISHED_MARBLE_STAIRS);
+                        output.accept(ModItems.POLISHED_MARBLE_SLAB);
+                        output.accept(ModItems.POLISHED_MARBLE_WALL);
+
+                        output.accept(ModItems.POLISHED_MARBLE_BRICKS);
+                        output.accept(ModItems.POLISHED_MARBLE_BRICK_STAIRS);
+                        output.accept(ModItems.POLISHED_MARBLE_BRICK_SLAB);
+                        output.accept(ModItems.POLISHED_MARBLE_BRICK_WALL);
+
+                        output.accept(ModItems.CUT_MARBLE);
+                        output.accept(ModItems.CUT_MARBLE_STAIRS);
+                        output.accept(ModItems.CUT_MARBLE_SLAB);
+
+                        output.accept(ModItems.MARBLE_PILLAR);
                     })
                     .build()
     );

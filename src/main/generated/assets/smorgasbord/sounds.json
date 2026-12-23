@@ -1,4 +1,10 @@
 {
+  "block.extractinator.ambient": {
+    "sounds": [
+      "smorgasbord:extractinator_ambient"
+    ],
+    "subtitle": "subtitles.smorgasbord.block.extractinator.ambient"
+  },
   "block.porter.charge": {
     "sounds": [
       {
@@ -34,5 +40,24 @@
       }
     ],
     "subtitle": "subtitles.smorgasbord.block.porter.unlink"
+  },
+  "block.service_bell.use": {
+    "sounds": [
+      "smorgasbord:service_bell_ring"
+    ],
+    "subtitle": "subtitles.smorgasbord.block.service_bell.use"
+  },
+  "entity.office_chair.squeak": {
+    "sounds": [
+      "smorgasbord:chair_squeak"
+    ],
+    "subtitle": "subtitles.smorgasbord.entity.office_chair.squeak"
+  },
+  "item.crowbar.hit": {
+    "sounds": [
+      "smorgasbord:crowbar_hit1",
+      "smorgasbord:crowbar_hit2"
+    ],
+    "subtitle": "subtitles.smorgasbord.item.crowbar.hit"
   }
 }

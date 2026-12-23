@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "smorgasbord:cast_iron_ingot",
+    "*": "smorgasbord:cast_iron_nugget"
+  },
+  "pattern": [
+    "## ",
+    " # ",
+    " #*"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:crowbar"
+  }
+}

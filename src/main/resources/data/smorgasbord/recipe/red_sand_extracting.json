@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "count": 1,
+      "item": "minecraft:bone_meal",
+      "weight": 10
+    },
+    {
+      "count": 1,
+      "item": "minecraft:bone",
+      "weight": 5
+    },
+    {
+      "count": 1,
+      "item": "minecraft:dead_bush",
+      "weight": 15
+    },
+    {
+      "count": 1,
+      "item": "minecraft:gold_nugget",
+      "weight": 10
+    }
+  ],
+  "ingredient": "minecraft:red_sand",
+  "type": "smorgasbord:extractinator"
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "smorgasbord:cast_iron_ingot",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:smooth_basalt",
+    "T": "minecraft:tuff",
+    "U": "smorgasbord:uranium_rod",
+    "_": "smorgasbord:cast_iron_trapdoor"
+  },
+  "pattern": [
+    "#_#",
+    "TIT",
+    "USU"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:cruncher"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "count": 1,
+      "item": "minecraft:moss",
+      "weight": 15
+    },
+    {
+      "count": 1,
+      "item": "minecraft:glow_berries",
+      "weight": 5
+    },
+    {
+      "count": 1,
+      "item": "minecraft:moss_carpet",
+      "weight": 10
+    },
+    {
+      "count": 1,
+      "item": "minecraft:spore_blossom",
+      "weight": 5
+    }
+  ],
+  "ingredient": "minecraft:moss",
+  "type": "smorgasbord:extractinator"
+}

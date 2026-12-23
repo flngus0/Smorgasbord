@@ -3,18 +3,23 @@ package flingus.smorgasbord.client;
 import flingus.smorgasbord.Smorgasbord;
 import flingus.smorgasbord.SmorgasbordConfig;
 import flingus.smorgasbord.cca.entity.PlayerComponent;
-import flingus.smorgasbord.client.compat.trinkets.WaxTrinketsCompat;
+import flingus.smorgasbord.client.compat.trinkets.HatTrinketsCompat;
 import flingus.smorgasbord.client.event.PorterChargeHudEvent;
+import flingus.smorgasbord.client.hud.FueledMachinePeekOverlay;
 import flingus.smorgasbord.client.hud.PorterChargeHudElement;
 import flingus.smorgasbord.client.index.ModParticleRenderTypes;
 import flingus.smorgasbord.client.model.entity.CombatDummyModel;
 import flingus.smorgasbord.client.model.entity.MothModel;
+import flingus.smorgasbord.client.model.entity.OfficeChairModel;
+import flingus.smorgasbord.client.model.entity.RoachModel;
 import flingus.smorgasbord.client.particle.NumberParticle;
 import flingus.smorgasbord.client.particle.NumberParticleGroup;
 import flingus.smorgasbord.client.particle.TeleportRingParticle;
 import flingus.smorgasbord.client.render.WaxedBlockOutlineRenderer;
 import flingus.smorgasbord.client.render.entity.CombatDummyRenderer;
 import flingus.smorgasbord.client.render.entity.MothRenderer;
+import flingus.smorgasbord.client.render.entity.OfficeChairRenderer;
+import flingus.smorgasbord.client.render.entity.RoachRenderer;
 import flingus.smorgasbord.client.render.entity.block.HatStandRenderer;
 import flingus.smorgasbord.client.screen.CombatDummyScreen;
 import flingus.smorgasbord.client.screen.LumbermillScreen;
@@ -23,6 +28,7 @@ import flingus.smorgasbord.index.*;
 import flingus.smorgasbord.mixin.astral.client.GameRendererAccessor;
 import flingus.smorgasbord.util.WaxUtil;
 import moriyashiine.strawberrylib.api.event.client.DisableHudBarEvent;
+import moriyashiine.strawberrylib.api.event.client.ReplaceHeartTexturesEvent;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -55,10 +61,12 @@ public class SmorgasbordClient implements ClientModInitializer {
 
         MenuScreens.register(ModMenuTypes.COMBAT_DUMMY_MENU, CombatDummyScreen::new);
         MenuScreens.register(ModMenuTypes.LUMBERMILL_MENU, LumbermillScreen::new);
+
         HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR, Smorgasbord.id("porter_charge"), new PorterChargeHudElement());
+        HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR, Smorgasbord.id("fuel_peek"), new FueledMachinePeekOverlay());
 
         if (FabricLoader.getInstance().isModLoaded("trinkets")) {
-            WaxTrinketsCompat.init();
+            HatTrinketsCompat.init();
         }
     }
 
@@ -67,13 +75,17 @@ public class SmorgasbordClient implements ClientModInitializer {
 
         BlockEntityRenderers.register(ModBlockEntities.HAT_STAND, HatStandRenderer::new);
 
-        BlockRenderLayerMap.putBlock(ModBlocks.LUMBERMILL, ChunkSectionLayer.CUTOUT);
+        BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT, ModBlocks.LUMBERMILL, ModBlocks.CAST_IRON_GRATE, ModBlocks.CAST_IRON_DOOR, ModBlocks.CAST_IRON_TRAPDOOR);
 
         EntityRenderers.register(ModEntities.MOTH, MothRenderer::new);
         EntityRenderers.register(ModEntities.COMBAT_DUMMY, CombatDummyRenderer::new);
+        EntityRenderers.register(ModEntities.OFFICE_CHAIR, OfficeChairRenderer::new);
+        EntityRenderers.register(ModEntities.ROACH, RoachRenderer::new);
 
         EntityModelLayerRegistry.registerModelLayer(MothModel.LAYER, MothModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(CombatDummyModel.LAYER, CombatDummyModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(OfficeChairModel.LAYER, OfficeChairModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(RoachModel.LAYER, RoachModel::createBodyLayer);
     }
 
     private void initParticles() {
@@ -87,6 +99,22 @@ public class SmorgasbordClient implements ClientModInitializer {
     }
 
     private void initEvents() {
+        ReplaceHeartTexturesEvent.EVENT.register(player -> {
+            if (player.hasEffect(ModEffects.IRRADIATED)) {
+                return new ReplaceHeartTexturesEvent.TextureSet(
+                        Smorgasbord.id("hud/heart/irradiated/full"),
+                        Smorgasbord.id("hud/heart/irradiated/full_blinking"),
+                        Smorgasbord.id("hud/heart/irradiated/half"),
+                        Smorgasbord.id("hud/heart/irradiated/half_blinking"),
+                        Smorgasbord.id("hud/heart/irradiated/hardcore_full"),
+                        Smorgasbord.id("hud/heart/irradiated/hardcore_full_blinking"),
+                        Smorgasbord.id("hud/heart/irradiated/hardcore_half"),
+                        Smorgasbord.id("hud/heart/irradiated/hardcore_half_blinking")
+                );
+            }
+            return null;
+        });
+
         DisableHudBarEvent.EVENT.register(new PorterChargeHudEvent());
 
         ItemTooltipCallback.EVENT.register((stack, context, type, tooltip) -> {
@@ -105,7 +133,7 @@ public class SmorgasbordClient implements ClientModInitializer {
 
                 if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.level().dimension().equals(pos.dimension())) {
                     double dist = Math.sqrt(Minecraft.getInstance().player.blockPosition().distSqr(pos.pos()));
-                    ChatFormatting style = dist >= 350 ? ChatFormatting.RED : ChatFormatting.GREEN;
+                    ChatFormatting style = dist >= 500 ? ChatFormatting.RED : ChatFormatting.GREEN;
                     distanceText = Component.literal("%.0f".formatted(dist)).withStyle(style);
                 }
                 else {

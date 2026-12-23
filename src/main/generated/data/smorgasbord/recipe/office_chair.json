@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "smorgasbord:moth_fluff",
+    "*": "smorgasbord:cast_iron_nugget",
+    "L": "minecraft:leather"
+  },
+  "pattern": [
+    "#  ",
+    "#L ",
+    "** "
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:office_chair"
+  }
+}

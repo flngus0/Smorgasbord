@@ -34,6 +34,18 @@ repositories {
     maven {
         url = "https://maven.midnightdust.eu/releases"
     }
+
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 
 fabricApi {
@@ -71,6 +83,11 @@ dependencies {
 
     // MidnightLib
     modImplementation include ("eu.midnightdust:midnightlib:${project.midnightlib_version}")
+
+    // show me your skin bro....
+    modCompileOnly ("maven.modrinth:bD7YqcA3:H7L6QJDl") {
+        exclude("group": "*")
+    }
 }
 
 processResources {

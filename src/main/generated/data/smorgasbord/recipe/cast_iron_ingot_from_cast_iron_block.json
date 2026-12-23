@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "cast_iron_ingot_from_block",
+  "ingredients": [
+    "smorgasbord:cast_iron_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "smorgasbord:cast_iron_ingot"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "smorgasbord:block/cut_cast_iron",
+    "side": "smorgasbord:block/cut_cast_iron",
+    "top": "smorgasbord:block/cut_cast_iron"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "hats",
+  "key": {
+    "#": "smorgasbord:moth_fluff",
+    "C": "minecraft:cornflower",
+    "P": "minecraft:poppy",
+    "W": "minecraft:black_wool"
+  },
+  "pattern": [
+    "C  ",
+    "PW ",
+    "W#W"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:summertime_hat"
+  }
+}

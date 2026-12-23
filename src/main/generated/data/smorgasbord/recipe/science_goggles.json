@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "smorgasbord:cast_iron_ingot",
+    "*": "smorgasbord:cast_iron_nugget",
+    "L": "minecraft:leather",
+    "O": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "###",
+    "O*O",
+    "L L"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:science_goggles"
+  }
+}

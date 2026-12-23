@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.emi.trinkets.api.SlotReference;
 import dev.emi.trinkets.api.client.TrinketRenderer;
+import flingus.smorgasbord.client.compat.ShowMeYourSkinCompat;
 import flingus.smorgasbord.index.ModTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
@@ -16,6 +17,12 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import nl.enjarai.showmeyourskin.ShowMeYourSkin;
+import nl.enjarai.showmeyourskin.ShowMeYourSkinClient;
+import nl.enjarai.showmeyourskin.config.ArmorConfig;
+import nl.enjarai.showmeyourskin.config.HideableEquipment;
+import nl.enjarai.showmeyourskin.pond.ArmorConfigContraband;
+import nl.enjarai.showmeyourskin.util.ArmorConfigComponent;
 
 public class HatTrinketRenderer implements TrinketRenderer {
     private final Minecraft client = Minecraft.getInstance();
@@ -42,13 +49,11 @@ public class HatTrinketRenderer implements TrinketRenderer {
             poseStack.scale(0.625F, -0.625F, -0.625F);
         }
 
-        if (livingEntityRenderState instanceof HumanoidRenderState humanoidState
-                && slotReference.inventory() != null
-                && "hat".equals(slotReference.inventory().getSlotType().getName())
-                && !humanoidState.headEquipment.isEmpty()
-                && humanoidState.headEquipment.is(ItemTags.HEAD_ARMOR)
-                && itemStack.is(ModTags.SCALED_HATS)) {
-            poseStack.scale(1.1F, 1.1F, 1.1F);
+        if (livingEntityRenderState instanceof HumanoidRenderState humanoidState && slotReference.inventory() != null && "hat".equals(slotReference.inventory().getSlotType().getName()) && itemStack.is(ModTags.SCALED_HATS)) {
+            boolean helmetVisible = !humanoidState.headEquipment.isEmpty() && humanoidState.headEquipment.is(ItemTags.HEAD_ARMOR) && ShowMeYourSkinCompat.isHeadArmorVisible(humanoidState);
+            if(helmetVisible) {
+                poseStack.scale(1.1F, 1.1F, 1.1F);
+            }
         }
 
         renderState.submit(poseStack, submitNodeCollector, i, OverlayTexture.NO_OVERLAY, livingEntityRenderState.outlineColor);

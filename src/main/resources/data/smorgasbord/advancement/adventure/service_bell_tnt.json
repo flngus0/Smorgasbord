@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "smorgasbord:golden_service_bell"
+    },
+    "title": {
+      "translate": "advancements.smorgasbord.service_bell_tnt.title"
+    },
+    "description": {
+      "translate": "advancements.smorgasbord.service_bell_tnt.description"
+    }
+  },
+  "criteria": {
+    "bell": {
+      "trigger": "smorgasbord:service_bell_tnt"
+    }
+  },
+  "requirements": [
+    [
+      "bell"
+    ]
+  ]
+}

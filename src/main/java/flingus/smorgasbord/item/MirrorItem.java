@@ -79,6 +79,10 @@ public class MirrorItem extends Item {
 
                     mannequin.setPose(player.getPose());
 
+                    if(mannequin.getPose() == Pose.CROUCHING) {
+                        mannequin.setShiftKeyDown(true);
+                    }
+
                     Entity vehicle = mannequin.getVehicle();
                     if (vehicle != null && vehicle.isAlive()) {
                         mannequin.rideTick();

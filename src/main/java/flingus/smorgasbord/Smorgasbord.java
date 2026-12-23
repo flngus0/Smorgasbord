@@ -6,18 +6,24 @@ import flingus.smorgasbord.item.WaxPasteItem;
 import flingus.smorgasbord.util.AstralProjectionUtil;
 import flingus.smorgasbord.util.WaxUtil;
 import moriyashiine.strawberrylib.api.SLib;
+import moriyashiine.strawberrylib.api.event.client.ReplaceHeartTexturesEvent;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
+import net.fabricmc.fabric.api.registry.FuelRegistryEvents;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,6 +32,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.food.FoodData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
@@ -72,15 +79,31 @@ public class Smorgasbord implements ModInitializer {
         ModSounds.init();
         ModItemGroups.init();
         ModCriteria.init();
+        ModEffects.init();
 
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipeTypes.LUMBERING);
+        RecipeSynchronization.synchronizeRecipeSerializer(ModRecipeTypes.EXTRACTING);
 
         BiomeModifications.addFeature(BiomeSelectors.foundInTheNether(), GenerationStep.Decoration.UNDERGROUND_ORES, ModPlacedFeatures.ORE_NETHER_ONYX);
+
+        FuelRegistryEvents.BUILD.register((builder, context) -> {
+            builder.add(ModItems.URANIUM_ROD, 20000);
+        });
+        ItemStorage.SIDED.registerForBlockEntity((be, side) -> {
+            if (side == Direction.DOWN) {
+                return be.outputStorage;
+            }
+            if (side == Direction.UP) {
+                return be.inputStorage;
+            }
+            return null;
+        }, ModBlockEntities.EXTRACTINATOR);
 
         initEvents();
         AstralProjectionUtil.initEvents();
 
         LOGGER.info("Smorgasboard");
+        LOGGER.info("FUCK YOU PICKLE!!!!!!!!!!!!!!!!!!! RAHHHHHHHHHH");
     }
 
     private void initEvents() {

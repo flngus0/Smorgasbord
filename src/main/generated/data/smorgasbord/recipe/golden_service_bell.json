@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:gold_ingot",
+    "*": "minecraft:gold_nugget",
+    "_": "#minecraft:wooden_slabs"
+  },
+  "pattern": [
+    "*",
+    "#",
+    "_"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:golden_service_bell"
+  }
+}

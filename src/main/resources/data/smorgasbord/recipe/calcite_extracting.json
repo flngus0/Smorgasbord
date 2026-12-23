@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "count": 1,
+      "item": "minecraft:polished_basalt",
+      "weight": 10
+    },
+    {
+      "count": 1,
+      "item": "minecraft:amethyst_cluster",
+      "weight": 5
+    },
+    {
+      "count": 1,
+      "item": "minecraft:amethyst_shard",
+      "weight": 15
+    }
+  ],
+  "ingredient": "minecraft:calcite",
+  "type": "smorgasbord:extractinator"
+}

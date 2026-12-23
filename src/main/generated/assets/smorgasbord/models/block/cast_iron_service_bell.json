@@ -1,0 +1,8 @@
+{
+  "parent": "smorgasbord:block/template_service_bell",
+  "textures": {
+    "bell": "smorgasbord:block/cast_iron_service_bell",
+    "particle": "minecraft:block/dark_oak_planks",
+    "planks": "minecraft:block/dark_oak_planks"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "count": 1,
+      "item": "minecraft:gravel",
+      "weight": 60
+    },
+    {
+      "count": 1,
+      "item": "minecraft:flint",
+      "weight": 30
+    },
+    {
+      "count": 1,
+      "item": "minecraft:iron_nugget",
+      "weight": 10
+    }
+  ],
+  "ingredient": "minecraft:gravel",
+  "type": "smorgasbord:extractinator"
+}

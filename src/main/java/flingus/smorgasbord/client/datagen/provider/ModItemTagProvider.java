@@ -18,7 +18,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider wrapperLookup) {
-        valueLookupBuilder(ModTags.MOTH_USABLE).add(ModItems.MIRROR_OF_SCYRING, ModItems.LOCKET_OF_TINEA, Items.WRITABLE_BOOK, Items.WRITTEN_BOOK).addOptionalTag(ConventionalItemTags.FOODS);
+        valueLookupBuilder(ModTags.MOTH_USABLE).add(ModItems.CROWBAR, ModItems.MIRROR_OF_SCYRING, ModItems.LOCKET_OF_TINEA, Items.WRITABLE_BOOK, Items.WRITTEN_BOOK).addOptionalTag(ConventionalItemTags.FOODS);
         valueLookupBuilder(ModTags.CAN_BE_PICKED_UP_BY_MOTHS).addOptionalTag(ItemTags.BUNDLES).add(ModItems.LOCKET_OF_TINEA, ModItems.MIRROR_OF_SCYRING, Items.WRITABLE_BOOK, Items.WRITTEN_BOOK);
     }
 }

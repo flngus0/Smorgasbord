@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "count": 1,
+      "item": "minecraft:bone_meal",
+      "weight": 20
+    },
+    {
+      "count": 1,
+      "item": "minecraft:bone",
+      "weight": 10
+    },
+    {
+      "count": 1,
+      "item": "smorgasbord:onyx_crystal",
+      "weight": 5
+    },
+    {
+      "count": 1,
+      "item": "minecraft:gold_nugget",
+      "weight": 5
+    }
+  ],
+  "ingredient": "minecraft:soul_sand",
+  "type": "smorgasbord:extractinator"
+}

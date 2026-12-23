@@ -1,7 +1,13 @@
 {
   "values": [
+    "smorgasbord:golden_service_bell",
+    "smorgasbord:cast_iron_service_bell",
     "minecraft:bell",
     "smorgasbord:porter",
+    {
+      "id": "#minecraft:all_signs",
+      "required": false
+    },
     {
       "id": "#minecraft:buttons",
       "required": false

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "smorgasbord:cast_iron_nugget",
+    "smorgasbord:cast_iron_nugget",
+    "smorgasbord:cast_iron_nugget",
+    "smorgasbord:cast_iron_nugget",
+    "smorgasbord:cast_iron_nugget",
+    "smorgasbord:cast_iron_nugget",
+    "smorgasbord:cast_iron_nugget",
+    "smorgasbord:cast_iron_nugget",
+    "smorgasbord:cast_iron_nugget"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:cast_iron_ingot"
+  }
+}

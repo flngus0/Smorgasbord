@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "smorgasbord:raw_uranium",
+    "smorgasbord:raw_uranium",
+    "smorgasbord:raw_uranium",
+    "smorgasbord:raw_uranium",
+    "smorgasbord:raw_uranium",
+    "smorgasbord:raw_uranium",
+    "smorgasbord:raw_uranium",
+    "smorgasbord:raw_uranium",
+    "smorgasbord:raw_uranium"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:raw_uranium_block"
+  }
+}

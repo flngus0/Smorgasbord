@@ -16,7 +16,9 @@ import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Blocks;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
@@ -29,8 +31,63 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         return new RecipeProvider(provider, recipeOutput) {
             @Override
             public void buildRecipes() {
+                threeByThreePacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOTH_FLUFF_BLOCK, ModItems.MOTH_FLUFF);
+                oneToOneConversionRecipe(ModItems.MOTH_FLUFF, ModBlocks.MOTH_FLUFF_BLOCK, null, 9);
+
                 threeByThreePacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ONYX_BLOCK, ModItems.ONYX_CRYSTAL);
                 oneToOneConversionRecipe(ModItems.ONYX_CRYSTAL, ModBlocks.ONYX_BLOCK, null, 9);
+
+                threeByThreePacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CAST_IRON_BLOCK, ModItems.CAST_IRON_INGOT);
+                threeByThreePacker(RecipeCategory.BUILDING_BLOCKS, ModItems.CAST_IRON_INGOT, ModItems.CAST_IRON_NUGGET);
+                oneToOneConversionRecipe(ModItems.CAST_IRON_INGOT, ModBlocks.CAST_IRON_BLOCK, "cast_iron_ingot_from_block", 9);
+                oneToOneConversionRecipe(ModItems.CAST_IRON_NUGGET, ModItems.CAST_IRON_INGOT, null, 9);
+
+                doorBuilder(ModBlocks.CAST_IRON_DOOR, Ingredient.of(ModItems.CAST_IRON_INGOT)).unlockedBy(getHasName(ModItems.CAST_IRON_INGOT), has(ModItems.CAST_IRON_INGOT)).save(recipeOutput);
+                twoByTwoPacker(RecipeCategory.REDSTONE, ModBlocks.CAST_IRON_TRAPDOOR, ModItems.CAST_IRON_INGOT);
+
+                threeByThreePacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RAW_URANIUM_BLOCK, ModItems.RAW_URANIUM);
+                oneToOneConversionRecipe(ModItems.RAW_URANIUM, ModBlocks.RAW_URANIUM_BLOCK, null, 9);
+
+                threeByThreePacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.URANIUM_ROD_BLOCK, ModItems.URANIUM_ROD);
+                oneToOneConversionRecipe(ModItems.URANIUM_ROD, ModBlocks.URANIUM_ROD_BLOCK, null, 9);
+
+                shapeless(RecipeCategory.MISC, ModItems.CAST_IRON_INGOT, 2)
+                        .requires(Items.IRON_INGOT)
+                        .requires(Items.COAL)
+                        .requires(Items.COAL)
+                        .requires(Items.IRON_NUGGET)
+                        .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                        .save(recipeOutput, "cast_iron_ingot_crafting");
+
+                cut(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CUT_CAST_IRON, ModBlocks.CAST_IRON_BLOCK);
+
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CUT_CAST_IRON_SLAB, ModBlocks.CUT_CAST_IRON);
+
+                stairBuilder(ModBlocks.CUT_CAST_IRON_STAIRS, Ingredient.of(ModBlocks.CUT_CAST_IRON))
+                        .unlockedBy(getHasName(ModBlocks.CUT_CAST_IRON), this.has(ModBlocks.CUT_CAST_IRON))
+                        .save(this.output);
+
+                grate(ModBlocks.CAST_IRON_GRATE, ModBlocks.CAST_IRON_BLOCK);
+
+                shaped(RecipeCategory.TOOLS, ModItems.CROWBAR)
+                        .define('#', ModItems.CAST_IRON_INGOT)
+                        .define('*', ModItems.CAST_IRON_NUGGET)
+                        .pattern("## ")
+                        .pattern(" # ")
+                        .pattern(" #*")
+                        .unlockedBy(getHasName(ModItems.CAST_IRON_INGOT), has(ModItems.CAST_IRON_INGOT))
+                        .save(recipeOutput);
+
+                shaped(RecipeCategory.TOOLS, ModItems.SCIENCE_GOGGLES)
+                        .define('#', ModItems.CAST_IRON_INGOT)
+                        .define('*', ModItems.CAST_IRON_NUGGET)
+                        .define('L', Items.LEATHER)
+                        .define('O', Items.GLASS_PANE)
+                        .pattern("###")
+                        .pattern("O*O")
+                        .pattern("L L")
+                        .unlockedBy(getHasName(ModItems.CAST_IRON_INGOT), has(ModItems.CAST_IRON_INGOT))
+                        .save(recipeOutput);
 
                 shaped(RecipeCategory.TOOLS, ModItems.LUMBERMILL)
                         .define('#', ItemTags.PLANKS)
@@ -51,6 +108,62 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .pattern("I#I")
                         .pattern("G#G")
                         .unlockedBy(getHasName(ModItems.ONYX_CRYSTAL), has(ModItems.ONYX_CRYSTAL))
+                        .save(recipeOutput);
+
+                smeltingResultFromBase(ModItems.URANIUM_ROD, ModItems.RAW_URANIUM);
+
+                shaped(RecipeCategory.TOOLS, ModItems.EXTRACTINATOR)
+                        .define('#', ModItems.CAST_IRON_INGOT)
+                        .define('T', Items.TUFF)
+                        .define('D', Items.POLISHED_DEEPSLATE)
+                        .define('R', Items.REDSTONE)
+                        .pattern("T#T")
+                        .pattern("#R#")
+                        .pattern("DDD")
+                        .unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
+                        .save(recipeOutput);
+
+                shaped(RecipeCategory.TOOLS, ModItems.CRUNCHER)
+                        .define('#', ModItems.CAST_IRON_INGOT)
+                        .define('T', Items.TUFF)
+                        .define('S', Items.SMOOTH_BASALT)
+                        .define('U', ModItems.URANIUM_ROD)
+                        .define('I', Items.IRON_INGOT)
+                        .define('_', ModItems.CAST_IRON_TRAPDOOR)
+                        .pattern("#_#")
+                        .pattern("TIT")
+                        .pattern("USU")
+                        .unlockedBy(getHasName(ModItems.URANIUM_ROD), has(ModItems.URANIUM_ROD))
+                        .save(recipeOutput);
+
+                shaped(RecipeCategory.TOOLS, ModItems.GOLDEN_SERVICE_BELL)
+                        .define('*', Items.GOLD_NUGGET)
+                        .define('#', Items.GOLD_INGOT)
+                        .define('_', ItemTags.WOODEN_SLABS)
+                        .pattern("*")
+                        .pattern("#")
+                        .pattern("_")
+                        .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT))
+                        .save(recipeOutput);
+
+                shaped(RecipeCategory.TOOLS, ModItems.CAST_IRON_SERVICE_BELL)
+                        .define('*', ModItems.CAST_IRON_NUGGET)
+                        .define('#', ModItems.CAST_IRON_INGOT)
+                        .define('_', ItemTags.WOODEN_SLABS)
+                        .pattern("*")
+                        .pattern("#")
+                        .pattern("_")
+                        .unlockedBy(getHasName(ModItems.CAST_IRON_INGOT), has(ModItems.CAST_IRON_INGOT))
+                        .save(recipeOutput);
+
+                shaped(RecipeCategory.TOOLS, ModItems.OFFICE_CHAIR)
+                        .define('*', ModItems.CAST_IRON_NUGGET)
+                        .define('#', ModItems.MOTH_FLUFF)
+                        .define('L', Items.LEATHER)
+                        .pattern("#  ")
+                        .pattern("#L ")
+                        .pattern("** ")
+                        .unlockedBy(getHasName(ModItems.MOTH_FLUFF), has(ModItems.MOTH_FLUFF))
                         .save(recipeOutput);
 
                 shaped(RecipeCategory.TOOLS, ModItems.MIRROR_OF_SCYRING)
@@ -175,6 +288,18 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .define('P', Items.PURPLE_DYE)
                         .pattern("#Y")
                         .pattern("LP")
+                        .unlockedBy(getHasName(ModItems.MOTH_FLUFF), has(ModItems.MOTH_FLUFF))
+                        .save(recipeOutput);
+
+                shaped(RecipeCategory.MISC, ModItems.SUMMERTIME_HAT)
+                        .group("hats")
+                        .define('#', ModItems.MOTH_FLUFF)
+                        .define('W', Items.BLACK_WOOL)
+                        .define('P', Items.POPPY)
+                        .define('C', Items.CORNFLOWER)
+                        .pattern("C  ")
+                        .pattern("PW ")
+                        .pattern("W#W")
                         .unlockedBy(getHasName(ModItems.MOTH_FLUFF), has(ModItems.MOTH_FLUFF))
                         .save(recipeOutput);
 
@@ -425,6 +550,110 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 lumbermillStairsSlabs(Items.PALE_OAK_PLANKS, Items.PALE_OAK_STAIRS, Items.PALE_OAK_SLAB);
                 lumbermillStairsSlabs(Items.CRIMSON_PLANKS, Items.CRIMSON_STAIRS, Items.CRIMSON_SLAB);
                 lumbermillStairsSlabs(Items.WARPED_PLANKS, Items.WARPED_STAIRS, Items.WARPED_SLAB);
+
+                // marbleslop
+                shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MARBLE, 2)
+                        .requires(Blocks.CALCITE)
+                        .requires(Items.QUARTZ)
+                        .requires(Items.QUARTZ)
+                        .requires(Blocks.CALCITE)
+                        .unlockedBy("has_calcite", this.has(Blocks.CALCITE))
+                        .save(this.output, "marble_crafting");
+
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MARBLE_SLAB, ModBlocks.MARBLE);
+                wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MARBLE_WALL, ModBlocks.MARBLE);
+
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.COBBLED_MARBLE_SLAB, ModBlocks.COBBLED_MARBLE);
+                wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.COBBLED_MARBLE_WALL, ModBlocks.COBBLED_MARBLE);
+
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_SLAB, ModBlocks.POLISHED_MARBLE);
+                wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_WALL, ModBlocks.POLISHED_MARBLE);
+
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_BRICK_SLAB, ModBlocks.POLISHED_MARBLE_BRICKS);
+                wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_BRICK_WALL, ModBlocks.POLISHED_MARBLE_BRICKS);
+
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CUT_MARBLE_SLAB, ModBlocks.CUT_MARBLE);
+
+                stairBuilder(ModBlocks.MARBLE_STAIRS, Ingredient.of(ModBlocks.MARBLE))
+                        .unlockedBy(getHasName(ModBlocks.MARBLE), this.has(ModBlocks.MARBLE))
+                        .save(this.output);
+
+                stairBuilder(ModBlocks.COBBLED_MARBLE_STAIRS, Ingredient.of(ModBlocks.COBBLED_MARBLE))
+                        .unlockedBy(getHasName(ModBlocks.COBBLED_MARBLE), this.has(ModBlocks.COBBLED_MARBLE))
+                        .save(this.output);
+
+                stairBuilder(ModBlocks.POLISHED_MARBLE_STAIRS, Ingredient.of(ModBlocks.POLISHED_MARBLE))
+                        .unlockedBy(getHasName(ModBlocks.POLISHED_MARBLE), this.has(ModBlocks.POLISHED_MARBLE))
+                        .save(this.output);
+
+                stairBuilder(ModBlocks.POLISHED_MARBLE_BRICK_STAIRS, Ingredient.of(ModBlocks.POLISHED_MARBLE_BRICKS))
+                        .unlockedBy(getHasName(ModBlocks.POLISHED_MARBLE_BRICKS), this.has(ModBlocks.POLISHED_MARBLE_BRICKS))
+                        .save(this.output);
+
+                stairBuilder(ModBlocks.CUT_MARBLE_STAIRS, Ingredient.of(ModBlocks.CUT_MARBLE))
+                        .unlockedBy(getHasName(ModBlocks.CUT_MARBLE), this.has(ModBlocks.CUT_MARBLE))
+                        .save(this.output);
+
+                polished(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE, ModBlocks.MARBLE);
+                grate(ModBlocks.CHISELED_MARBLE, ModBlocks.POLISHED_MARBLE_SLAB);
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_BRICKS, 4)
+                        .define('#', ModBlocks.POLISHED_MARBLE)
+                        .pattern("##")
+                        .pattern("##")
+                        .unlockedBy(getHasName(ModBlocks.POLISHED_MARBLE), this.has(ModBlocks.POLISHED_MARBLE))
+                        .save(this.output);
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CUT_MARBLE, 4)
+                        .define('#', ModBlocks.POLISHED_MARBLE_BRICKS)
+                        .pattern("##")
+                        .pattern("##")
+                        .unlockedBy(getHasName(ModBlocks.POLISHED_MARBLE_BRICKS), this.has(ModBlocks.POLISHED_MARBLE_BRICKS))
+                        .save(this.output);
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MARBLE_PILLAR, 2)
+                        .define('#', ModBlocks.POLISHED_MARBLE)
+                        .pattern("#")
+                        .pattern("#")
+                        .unlockedBy(getHasName(ModBlocks.POLISHED_MARBLE), this.has(ModBlocks.POLISHED_MARBLE))
+                        .save(this.output);
+
+                oreBlasting(List.of(Blocks.BASALT), RecipeCategory.BUILDING_BLOCKS, Blocks.SMOOTH_BASALT, 0.1F, 70, "smooth_basalt");
+                smeltingResultFromBase(ModBlocks.MARBLE, ModBlocks.COBBLED_MARBLE);
+
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.COBBLED_MARBLE, ModBlocks.MARBLE);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MARBLE_STAIRS, ModBlocks.MARBLE);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MARBLE_SLAB, ModBlocks.MARBLE, 2);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MARBLE_WALL, ModBlocks.MARBLE);
+
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.COBBLED_MARBLE_STAIRS, ModBlocks.COBBLED_MARBLE);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.COBBLED_MARBLE_SLAB, ModBlocks.COBBLED_MARBLE, 2);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.COBBLED_MARBLE_WALL, ModBlocks.COBBLED_MARBLE);
+
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE, ModBlocks.MARBLE);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_STAIRS, ModBlocks.POLISHED_MARBLE);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_SLAB, ModBlocks.POLISHED_MARBLE, 2);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_WALL, ModBlocks.POLISHED_MARBLE);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_STAIRS, ModBlocks.MARBLE);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_SLAB, ModBlocks.MARBLE, 2);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_WALL, ModBlocks.MARBLE);
+
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_BRICKS, ModBlocks.POLISHED_MARBLE);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_BRICKS, ModBlocks.MARBLE);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_BRICK_STAIRS, ModBlocks.POLISHED_MARBLE_BRICKS);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_BRICK_SLAB, ModBlocks.POLISHED_MARBLE_BRICKS, 2);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MARBLE_BRICK_WALL, ModBlocks.POLISHED_MARBLE_BRICKS);
+
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CUT_MARBLE, ModBlocks.POLISHED_MARBLE_BRICKS);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CUT_MARBLE, ModBlocks.MARBLE);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CUT_MARBLE_STAIRS, ModBlocks.CUT_MARBLE);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CUT_MARBLE_SLAB, ModBlocks.CUT_MARBLE, 2);
+
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_MARBLE, ModBlocks.POLISHED_MARBLE);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_MARBLE, ModBlocks.MARBLE);
+
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MARBLE_PILLAR, ModBlocks.POLISHED_MARBLE);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MARBLE_PILLAR, ModBlocks.MARBLE);
             }
 
             private void lumbermillFromItem(RecipeCategory category, ItemLike result, ItemLike ingredientItem, int count) {

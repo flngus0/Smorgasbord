@@ -4,9 +4,12 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "CompassItemMixin",
+    "TntBlockMixin",
     "astral.ItemEntityMixin",
     "astral.LivingEntityMixin",
     "astral.ModelReplacementComponentMixin",
+    "astral.PlayerMixin",
+    "irradiated.LivingEntityMixin",
     "wax.AxeItemMixin",
     "wax.BaseSpawnerMixin",
     "wax.BlockBehaviourMixin",
@@ -29,6 +32,7 @@
     "astral.client.EntityRenderDispatcherAccessor",
     "astral.client.GameRendererAccessor",
     "astral.client.ItemModelResolverMixin",
+    "client.GuiMixin",
     "client.ParticleEngineMixin"
   ],
   "injectors": {

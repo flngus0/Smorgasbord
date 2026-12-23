@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cut_marble": {
+      "conditions": {
+        "items": [
+          {
+            "items": "smorgasbord:cut_marble"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "smorgasbord:cut_marble_slab_from_cut_marble_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cut_marble"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "smorgasbord:cut_marble_slab_from_cut_marble_stonecutting"
+    ]
+  }
+}

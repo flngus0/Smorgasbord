@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "smorgasbord:block/cruncher_bottom",
+    "front": "smorgasbord:block/cruncher_front",
+    "side": "smorgasbord:block/cruncher_side",
+    "top": "smorgasbord:block/cruncher_top"
+  }
+}

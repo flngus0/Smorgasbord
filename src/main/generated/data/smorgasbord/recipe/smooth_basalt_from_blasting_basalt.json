@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "cookingtime": 70,
+  "experience": 0.1,
+  "group": "smooth_basalt",
+  "ingredient": "minecraft:basalt",
+  "result": {
+    "id": "minecraft:smooth_basalt"
+  }
+}

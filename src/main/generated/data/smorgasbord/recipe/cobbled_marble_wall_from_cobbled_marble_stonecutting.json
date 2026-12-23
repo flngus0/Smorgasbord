@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "smorgasbord:cobbled_marble",
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:cobbled_marble_wall"
+  }
+}

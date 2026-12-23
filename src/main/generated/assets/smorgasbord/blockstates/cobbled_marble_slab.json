@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "smorgasbord:block/cobbled_marble_slab"
+    },
+    "type=double": {
+      "model": "smorgasbord:block/cobbled_marble"
+    },
+    "type=top": {
+      "model": "smorgasbord:block/cobbled_marble_slab_top"
+    }
+  }
+}

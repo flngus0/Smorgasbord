@@ -1,7 +1,7 @@
 package flingus.smorgasbord.client.render;
 
 import flingus.smorgasbord.SmorgasbordConfig;
-import flingus.smorgasbord.client.compat.trinkets.WaxTrinketsCompat;
+import flingus.smorgasbord.client.compat.trinkets.HatTrinketsCompat;
 import flingus.smorgasbord.index.ModItems;
 import flingus.smorgasbord.index.ModProperties;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
@@ -26,7 +26,7 @@ public class WaxedBlockOutlineRenderer {
 
             if (client.player == null || client.level == null) return;
 
-            if (!(FabricLoader.getInstance().isModLoaded("trinkets") && WaxTrinketsCompat.hasWaxGoggles()) && !client.player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.WAX_GOGGLES)) return;
+            if (!(FabricLoader.getInstance().isModLoaded("trinkets") && HatTrinketsCompat.hasWaxGoggles()) && !client.player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.WAX_GOGGLES)) return;
 
             BlockPos playerPos = client.player.blockPosition();
             int minChunkX = (playerPos.getX() - RADIUS) >> 4;

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "smorgasbord:cast_iron_ingot",
+    "*": "smorgasbord:cast_iron_nugget",
+    "_": "#minecraft:wooden_slabs"
+  },
+  "pattern": [
+    "*",
+    "#",
+    "_"
+  ],
+  "result": {
+    "count": 1,
+    "id": "smorgasbord:cast_iron_service_bell"
+  }
+}

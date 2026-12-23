@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "smorgasbord:polished_marble_bricks",
+  "result": {
+    "count": 2,
+    "id": "smorgasbord:polished_marble_brick_slab"
+  }
+}
